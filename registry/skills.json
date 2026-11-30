@@ -1,0 +1,312 @@
+{
+  "registryVersion": 1,
+  "minCliVersion": "1.0.0",
+  "updated": "2026-11-30",
+  "packs": {
+    "core": "Everything a frontend agent needs day to day (the default install).",
+    "design": "Art direction, UX craft rules, design-system extraction, interface guidelines.",
+    "engineering": "React / Next.js performance, component architecture, shadcn/ui.",
+    "motion": "GSAP, CSS transitions, motion tokens, View Transitions.",
+    "testing": "Unit, component, end-to-end, accessibility and visual testing, real-browser QA.",
+    "mobile": "React Native and Expo.",
+    "all": "Every skill in the registry."
+  },
+  "sources": {
+    "shakti": {
+      "type": "bundled",
+      "license": "MIT",
+      "homepage": "https://github.com/dishantkapoor/frontend-shakti"
+    },
+    "taste-skill": {
+      "type": "github",
+      "repo": "Leonxlnx/taste-skill",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://github.com/Leonxlnx/taste-skill"
+    },
+    "impeccable": {
+      "type": "github",
+      "repo": "pbakaus/impeccable",
+      "ref": "main",
+      "license": "Apache-2.0",
+      "homepage": "https://impeccable.style"
+    },
+    "anthropic-skills": {
+      "type": "github",
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "license": "Apache-2.0 (per skill, see LICENSE.txt)",
+      "homepage": "https://github.com/anthropics/skills"
+    },
+    "designlang": {
+      "type": "github",
+      "repo": "Manavarya09/design-extract",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://github.com/Manavarya09/design-extract"
+    },
+    "vercel-agent-skills": {
+      "type": "github",
+      "repo": "vercel-labs/agent-skills",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://github.com/vercel-labs/agent-skills"
+    },
+    "shadcn": {
+      "type": "github",
+      "repo": "shadcn-ui/ui",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://ui.shadcn.com"
+    },
+    "gsap": {
+      "type": "github",
+      "repo": "greensock/gsap-skills",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://gsap.com"
+    },
+    "transitions-dev": {
+      "type": "github",
+      "repo": "Jakubantalik/transitions.dev",
+      "ref": "main",
+      "license": "Free for personal and commercial use, no redistribution (see upstream LICENSE)",
+      "homepage": "https://transitions.dev"
+    },
+    "playwright-cli": {
+      "type": "github",
+      "repo": "microsoft/playwright-cli",
+      "ref": "main",
+      "license": "Apache-2.0",
+      "homepage": "https://playwright.dev"
+    }
+  },
+  "skills": [
+    {
+      "name": "shakti",
+      "source": "shakti",
+      "path": "skills/shakti",
+      "role": "orchestrator",
+      "packs": ["core"],
+      "required": true,
+      "summary": "The master skill. Routes every frontend task to the right specialist skill and enforces one quality bar."
+    },
+    {
+      "name": "frontend-testing",
+      "source": "shakti",
+      "path": "skills/frontend-testing",
+      "role": "testing",
+      "packs": ["core", "testing"],
+      "default": true,
+      "summary": "Test strategy and recipes: Vitest + Testing Library, MSW, Playwright e2e, axe accessibility, visual regression, CI."
+    },
+    {
+      "name": "design-taste-frontend",
+      "source": "taste-skill",
+      "path": "skills/taste-skill",
+      "role": "art-direction",
+      "packs": ["core", "design"],
+      "default": true,
+      "summary": "Anti-slop art direction: researched directions for type, palette, layout and imagery."
+    },
+    {
+      "name": "impeccable",
+      "source": "impeccable",
+      "path": ".agents/skills/impeccable",
+      "paths": {
+        "claude": ".claude/skills/impeccable",
+        "cursor": ".cursor/skills/impeccable"
+      },
+      "role": "design-craft",
+      "packs": ["core", "design"],
+      "default": true,
+      "summary": "Design craft rules plus audit, critique and polish commands for hierarchy, type, colour, spacing and a11y."
+    },
+    {
+      "name": "frontend-design",
+      "source": "anthropic-skills",
+      "path": "skills/frontend-design",
+      "role": "design-fallback",
+      "packs": ["core", "design"],
+      "default": true,
+      "summary": "Anthropic's distinctive, production-grade interface guidance."
+    },
+    {
+      "name": "extract-design",
+      "source": "designlang",
+      "path": "skills/extract-design",
+      "role": "reference-extraction",
+      "packs": ["core", "design"],
+      "default": true,
+      "summary": "Extract a reference site's design language into tokens, Tailwind, shadcn and CSS variables."
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "vercel-agent-skills",
+      "path": "skills/web-design-guidelines",
+      "role": "ui-review",
+      "packs": ["core", "design"],
+      "default": true,
+      "summary": "Review UI code against the Web Interface Guidelines (accessibility, performance, UX)."
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "source": "vercel-agent-skills",
+      "path": "skills/react-best-practices",
+      "role": "react-performance",
+      "packs": ["core", "engineering"],
+      "default": true,
+      "summary": "Prioritised React and Next.js performance rules from Vercel Engineering."
+    },
+    {
+      "name": "vercel-composition-patterns",
+      "source": "vercel-agent-skills",
+      "path": "skills/composition-patterns",
+      "role": "component-architecture",
+      "packs": ["core", "engineering"],
+      "default": true,
+      "summary": "React component composition patterns that scale."
+    },
+    {
+      "name": "shadcn",
+      "source": "shadcn",
+      "path": "skills/shadcn",
+      "role": "component-library",
+      "packs": ["core", "engineering"],
+      "default": true,
+      "summary": "Official shadcn/ui skill: components, registries, theming, CLI."
+    },
+    {
+      "name": "gsap-core",
+      "source": "gsap",
+      "path": "skills/gsap-core",
+      "role": "motion",
+      "packs": ["core", "motion"],
+      "default": true,
+      "summary": "GSAP core API: tweens, easing, stagger, matchMedia and reduced motion."
+    },
+    {
+      "name": "gsap-timeline",
+      "source": "gsap",
+      "path": "skills/gsap-timeline",
+      "role": "motion",
+      "packs": ["core", "motion"],
+      "default": true,
+      "summary": "GSAP timelines and sequencing."
+    },
+    {
+      "name": "gsap-scrolltrigger",
+      "source": "gsap",
+      "path": "skills/gsap-scrolltrigger",
+      "role": "motion",
+      "packs": ["core", "motion"],
+      "default": true,
+      "summary": "Scroll-driven animation, pinning and scrub."
+    },
+    {
+      "name": "gsap-plugins",
+      "source": "gsap",
+      "path": "skills/gsap-plugins",
+      "role": "motion",
+      "packs": ["core", "motion"],
+      "default": true,
+      "summary": "Flip, SplitText, Draggable, ScrollSmoother, SVG and physics plugins."
+    },
+    {
+      "name": "gsap-utils",
+      "source": "gsap",
+      "path": "skills/gsap-utils",
+      "role": "motion",
+      "packs": ["core", "motion"],
+      "default": true,
+      "summary": "gsap.utils helpers: clamp, mapRange, snap, wrap, toArray."
+    },
+    {
+      "name": "gsap-react",
+      "source": "gsap",
+      "path": "skills/gsap-react",
+      "role": "motion",
+      "packs": ["core", "motion"],
+      "default": true,
+      "summary": "GSAP in React and Next.js: useGSAP, refs, cleanup."
+    },
+    {
+      "name": "gsap-frameworks",
+      "source": "gsap",
+      "path": "skills/gsap-frameworks",
+      "role": "motion",
+      "packs": ["core", "motion"],
+      "default": true,
+      "summary": "GSAP in Vue, Nuxt, Svelte and SvelteKit."
+    },
+    {
+      "name": "gsap-performance",
+      "source": "gsap",
+      "path": "skills/gsap-performance",
+      "role": "motion",
+      "packs": ["core", "motion"],
+      "default": true,
+      "summary": "60fps animation: transforms, batching, avoiding layout thrash."
+    },
+    {
+      "name": "transitions-dev",
+      "source": "transitions-dev",
+      "path": "skills/transitions-dev",
+      "role": "micro-transitions",
+      "packs": ["core", "motion"],
+      "default": true,
+      "summary": "Production CSS transitions for modals, dropdowns, tabs, toasts, page transitions and more."
+    },
+    {
+      "name": "transitions-polish",
+      "source": "transitions-dev",
+      "path": "skills/transitions-polish",
+      "role": "motion-tokens",
+      "packs": ["core", "motion"],
+      "default": true,
+      "summary": "Tune existing motion against duration, distance, scale, blur and easing tokens."
+    },
+    {
+      "name": "transitions-ui-generation",
+      "source": "transitions-dev",
+      "path": "skills/transitions-ui-generation",
+      "role": "motion",
+      "packs": ["motion"],
+      "summary": "\"AI is generating this\" reveal animations for UI, headlines and images."
+    },
+    {
+      "name": "vercel-react-view-transitions",
+      "source": "vercel-agent-skills",
+      "path": "skills/react-view-transitions",
+      "role": "page-transitions",
+      "packs": ["motion", "engineering"],
+      "summary": "React View Transitions for route and state changes."
+    },
+    {
+      "name": "playwright-cli",
+      "source": "playwright-cli",
+      "path": "skills/playwright-cli",
+      "role": "browser-qa",
+      "packs": ["core", "testing"],
+      "default": true,
+      "summary": "Drive a real browser: navigate, click, screenshot, read console, write Playwright tests."
+    },
+    {
+      "name": "webapp-testing",
+      "source": "anthropic-skills",
+      "path": "skills/webapp-testing",
+      "role": "browser-qa",
+      "packs": ["core", "testing"],
+      "default": true,
+      "summary": "Test local web apps with Python Playwright scripts and server lifecycle management."
+    },
+    {
+      "name": "vercel-react-native-skills",
+      "source": "vercel-agent-skills",
+      "path": "skills/react-native-skills",
+      "role": "mobile",
+      "packs": ["mobile"],
+      "summary": "React Native and Expo best practices."
+    }
+  ]
+}

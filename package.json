@@ -1,0 +1,59 @@
+{
+  "name": "frontend-shakti",
+  "version": "1.0.0",
+  "description": "One install, every frontend superpower. A master skill for AI coding agents that pulls the best open-source frontend skills (design, React, shadcn/ui, GSAP, transitions, testing, browser QA) from their original authors and orchestrates them into one workflow.",
+  "type": "module",
+  "bin": {
+    "shakti": "bin/shakti.js",
+    "frontend-shakti": "bin/shakti.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "registry",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check:registry": "node scripts/check-registry.js",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "shakti": {
+    "registryUrl": "https://raw.githubusercontent.com/dishantkapoor/frontend-shakti/main/registry/skills.json"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "claude-skills",
+    "skills",
+    "codex",
+    "cursor",
+    "frontend",
+    "design",
+    "react",
+    "nextjs",
+    "shadcn",
+    "gsap",
+    "animation",
+    "testing",
+    "playwright",
+    "accessibility",
+    "ai-agents"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dishantkapoor/frontend-shakti.git"
+  },
+  "homepage": "https://github.com/dishantkapoor/frontend-shakti#readme",
+  "bugs": {
+    "url": "https://github.com/dishantkapoor/frontend-shakti/issues"
+  },
+  "license": "MIT",
+  "author": "Dishant Kapoor"
+}

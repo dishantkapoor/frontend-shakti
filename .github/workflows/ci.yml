@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Smoke test the CLI
+        run: |
+          node bin/shakti.js --version
+          node bin/shakti.js list --offline
+          node bin/shakti.js install --offline --dir ./.tmp-skills --only frontend-testing
+          node bin/shakti.js status --dir ./.tmp-skills || true
+          test -f ./.tmp-skills/shakti/SKILL.md
+          test -f ./.tmp-skills/frontend-testing/SKILL.md
+        shell: bash
+
+  registry:
+    name: Registry resolves upstream
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check:registry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
