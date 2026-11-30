@@ -27,9 +27,9 @@ Great frontend skills exist, but they're scattered across a dozen repos. Each on
 
 *Shakti* (Sanskrit: power) fixes both problems:
 
-1. **One command installs everything**: 25 skills from 9 upstream repos, always fetched from the original authors.
+1. **One command installs everything**: 76 skills from 21 upstream repos (design, React, Tailwind, motion, accessibility, performance, testing, plus Vue, Svelte, Angular, Three.js and Expo packs), always fetched from the original authors.
 2. **One master skill orchestrates them.** The `shakti` skill gives your agent a clear workflow, a routing table, a per-component checklist and quality gates, so it checks every state of every component and doesn't stop at "it renders".
-3. **It learned from every skill.** Shakti carries five built-in playbooks that distil the core lessons of all 25 skills into one universal baseline. Even with nothing else installed, your agent knows the numbers, the rules and the mistakes to avoid.
+3. **It learned from every skill.** Shakti carries five built-in playbooks that distil the core lessons of the specialist skills into one universal baseline. Even with nothing else installed, your agent knows the numbers, the rules and the mistakes to avoid.
 4. **It stays current.** The skill list is loaded live from this repo, and `update` pulls the latest version of every skill. Turn on auto-update and it happens daily in the background.
 
 ## Quick start
@@ -90,27 +90,166 @@ Shakti studied every skill it installs and rewrote the lessons as five playbooks
 
 ### 📦 The skills it installs
 
-| Pack | Skill | From | License |
-|---|---|---|---|
-| **core** | `shakti` (orchestrator + 5 universal playbooks) | this repo | MIT |
-| **core · testing** | `frontend-testing` | this repo | MIT |
-| **core · design** | `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT |
-| | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
-| | `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
-| | `extract-design` | [Manavarya09/design-extract](https://github.com/Manavarya09/design-extract) | MIT |
-| | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT |
-| **core · engineering** | `vercel-react-best-practices` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT |
-| | `vercel-composition-patterns` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT |
-| | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT |
-| **core · motion** | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-utils`, `gsap-react`, `gsap-frameworks`, `gsap-performance` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT |
-| | `transitions-dev`, `transitions-polish` | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | [Custom](https://github.com/Jakubantalik/transitions.dev/blob/main/LICENSE) |
-| **core · testing** | `playwright-cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | Apache-2.0 |
-| | `webapp-testing` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
-| **motion** (optional) | `transitions-ui-generation` | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | Custom |
-| **motion · engineering** (optional) | `vercel-react-view-transitions` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT |
-| **mobile** (optional) | `vercel-react-native-skills` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT |
+Picked by benchmarking the most-installed and best-maintained frontend skills in the ecosystem, preferring official skills from the framework teams (Angular, Svelte, Vue, Expo, shadcn, GSAP, Vercel, Microsoft, Google's Addy Osmani). Each one is fetched from its author's repository and keeps its author's licence (`npx frontend-shakti list` shows it).
 
-Run `npx frontend-shakti list` for the live list.
+**76 skills** (74 from 21 upstream repos, plus 2 written here). **34** install by default; framework packs are opt-in and added automatically when your `package.json` uses that framework.
+
+<details open>
+<summary><b>design</b> (8) — Art direction, UX craft rules, design intelligence, design-system extraction, interface guidelines.</summary>
+
+| Skill | What it does | From | Default |
+|---|---|---|---|
+| `design-taste-frontend` | Anti-slop art direction: researched directions for type, palette, layout and imagery. | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | ✓ |
+| `impeccable` | Design craft rules plus audit, critique and polish commands for hierarchy, type, colour, spacing and a11y. | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | ✓ |
+| `frontend-design` | Anthropic's distinctive, production-grade interface guidance. | [anthropics/skills](https://github.com/anthropics/skills) | ✓ |
+| `extract-design` | Extract a reference site's design language into tokens, Tailwind, shadcn and CSS variables. | [Manavarya09/design-extract](https://github.com/Manavarya09/design-extract) | ✓ |
+| `web-design-guidelines` | Review UI code against the Web Interface Guidelines (accessibility, performance, UX). | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | ✓ |
+| `ui-ux-pro-max` | Searchable design data: styles, palettes and font pairings by product type, UX rules and per-stack guidance. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | ✓ |
+| `design-system` | Token architecture and component specs for building a design system. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
+| `ui-styling` | Accessible UI styling with shadcn/ui and Tailwind CSS, including theming and dark mode. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
+
+</details>
+
+<details open>
+<summary><b>engineering</b> (9) — React / Next.js, component architecture, shadcn/ui, Tailwind CSS, state, build tooling.</summary>
+
+| Skill | What it does | From | Default |
+|---|---|---|---|
+| `vercel-react-best-practices` | Prioritised React and Next.js performance rules from Vercel Engineering. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | ✓ |
+| `vercel-composition-patterns` | React component composition patterns that scale. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | ✓ |
+| `shadcn` | Official shadcn/ui skill: components, registries, theming, CLI. | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | ✓ |
+| `vercel-react-view-transitions` | React View Transitions for route and state changes. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |  |
+| `tailwind-design-system` | Tailwind CSS v4 design systems: CSS-first @theme tokens, component variants, dark mode, migration from v3. | [wshobson/agents](https://github.com/wshobson/agents) | ✓ |
+| `nextjs-app-router-patterns` | Next.js App Router patterns: layouts, Server Components, streaming, route handlers, Server Actions. | [wshobson/agents](https://github.com/wshobson/agents) | ✓ |
+| `react-state-management` | Choosing and using React state: local, context, Zustand, Redux Toolkit, Jotai, TanStack Query. | [wshobson/agents](https://github.com/wshobson/agents) |  |
+| `vite` | Vite config, plugins, SSR and library mode, by Anthony Fu. | [antfu/skills](https://github.com/antfu/skills) |  |
+| `deploy-to-vercel` | Deploy a frontend to Vercel and share a preview URL. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |  |
+
+</details>
+
+<details open>
+<summary><b>motion</b> (11) — GSAP, CSS transitions, motion tokens, View Transitions.</summary>
+
+| Skill | What it does | From | Default |
+|---|---|---|---|
+| `gsap-core` | GSAP core API: tweens, easing, stagger, matchMedia and reduced motion. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | ✓ |
+| `gsap-timeline` | GSAP timelines and sequencing. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | ✓ |
+| `gsap-scrolltrigger` | Scroll-driven animation, pinning and scrub. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | ✓ |
+| `gsap-plugins` | Flip, SplitText, Draggable, ScrollSmoother, SVG and physics plugins. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | ✓ |
+| `gsap-utils` | gsap.utils helpers: clamp, mapRange, snap, wrap, toArray. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | ✓ |
+| `gsap-react` | GSAP in React and Next.js: useGSAP, refs, cleanup. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | ✓ |
+| `gsap-frameworks` | GSAP in Vue, Nuxt, Svelte and SvelteKit. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | ✓ |
+| `gsap-performance` | 60fps animation: transforms, batching, avoiding layout thrash. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | ✓ |
+| `transitions-dev` | Production CSS transitions for modals, dropdowns, tabs, toasts, page transitions and more. | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | ✓ |
+| `transitions-polish` | Tune existing motion against duration, distance, scale, blur and easing tokens. | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | ✓ |
+| `transitions-ui-generation` | "AI is generating this" reveal animations for UI, headlines and images. | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) |  |
+
+</details>
+
+<details open>
+<summary><b>quality</b> (6) — Accessibility, Core Web Vitals, performance, SEO and Lighthouse-style audits.</summary>
+
+| Skill | What it does | From | Default |
+|---|---|---|---|
+| `web-quality-audit` | Lighthouse-style audit across performance, accessibility, SEO and best practices, with prioritised fixes. | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | ✓ |
+| `accessibility` | WCAG audits and fixes: semantics, keyboard, screen readers, contrast, forms. | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | ✓ |
+| `core-web-vitals` | Diagnose and fix LCP, INP and CLS using field data and traces. | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | ✓ |
+| `performance` | Loading speed and runtime performance: resources, images, fonts, JavaScript cost, caching. | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | ✓ |
+| `best-practices` | Security headers, modern APIs, browser compatibility and code-quality checks from Lighthouse. | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | ✓ |
+| `seo` | Technical SEO for frontends: meta tags, structured data, crawlability, sitemaps. | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | ✓ |
+
+</details>
+
+<details open>
+<summary><b>testing</b> (7) — Unit, component, end-to-end, accessibility and visual testing, TDD, debugging, real-browser QA.</summary>
+
+| Skill | What it does | From | Default |
+|---|---|---|---|
+| `frontend-testing` | Test strategy and recipes: Vitest + Testing Library, MSW, Playwright e2e, axe accessibility, visual regression, CI. | this repo | ✓ |
+| `playwright-cli` | Drive a real browser: navigate, click, screenshot, read console, write Playwright tests. | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | ✓ |
+| `webapp-testing` | Test local web apps with Python Playwright scripts and server lifecycle management. | [anthropics/skills](https://github.com/anthropics/skills) | ✓ |
+| `tdd` | Test-driven development loop (red, green, refactor) by Matt Pocock. | [mattpocock/skills](https://github.com/mattpocock/skills) | ✓ |
+| `systematic-debugging` | Find the root cause before fixing: reproduce, isolate, hypothesise, verify. | [obra/superpowers](https://github.com/obra/superpowers) | ✓ |
+| `verification-before-completion` | Run the checks and show the evidence before claiming work is done. | [obra/superpowers](https://github.com/obra/superpowers) | ✓ |
+| `agent-browser` | Vercel's fast browser automation CLI for agents (alternative to playwright-cli). | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) |  |
+
+</details>
+
+<details>
+<summary><b>vue</b> (9) — Vue 3, Nuxt, Pinia, Vue Router, UnoCSS, VitePress. <i>opt-in</i></summary>
+
+| Skill | What it does | From | Default |
+|---|---|---|---|
+| `vue-best-practices` | Vue 3 best practices: Composition API, reactivity, components, performance. | [vuejs-ai/skills](https://github.com/vuejs-ai/skills) |  |
+| `vue-router-best-practices` | Vue Router patterns: typed routes, guards, lazy loading, data loading. | [vuejs-ai/skills](https://github.com/vuejs-ai/skills) |  |
+| `vue-pinia-best-practices` | Pinia store design, composition stores, SSR and testing. | [vuejs-ai/skills](https://github.com/vuejs-ai/skills) |  |
+| `vue-debug-guides` | Debugging guides for common Vue reactivity, rendering and hydration bugs. | [vuejs-ai/skills](https://github.com/vuejs-ai/skills) |  |
+| `create-adaptable-composable` | Writing reusable Vue composables that accept refs, getters or plain values. | [vuejs-ai/skills](https://github.com/vuejs-ai/skills) |  |
+| `nuxt` | Nuxt: file-based routing, server routes, modules, data fetching, deployment. By Anthony Fu. | [antfu/skills](https://github.com/antfu/skills) |  |
+| `pinia` | Pinia reference from the official docs. By Anthony Fu. | [antfu/skills](https://github.com/antfu/skills) |  |
+| `unocss` | UnoCSS atomic CSS engine: presets, rules, shortcuts. By Anthony Fu. | [antfu/skills](https://github.com/antfu/skills) |  |
+| `vitepress` | VitePress docs sites: config, theming, Markdown extensions. By Anthony Fu. | [antfu/skills](https://github.com/antfu/skills) |  |
+
+</details>
+
+<details>
+<summary><b>svelte</b> (2) — Svelte 5 and SvelteKit (official Svelte team skills). <i>opt-in</i></summary>
+
+| Skill | What it does | From | Default |
+|---|---|---|---|
+| `svelte-code-writer` | Official: Svelte 5 docs lookup and an autofixer for .svelte and .svelte.ts files. | [sveltejs/ai-tools](https://github.com/sveltejs/ai-tools) |  |
+| `svelte-core-bestpractices` | Official: Svelte 5 runes, reactivity and component best practices. | [sveltejs/ai-tools](https://github.com/sveltejs/ai-tools) |  |
+
+</details>
+
+<details>
+<summary><b>angular</b> (2) — Angular v20+ (official Angular team skills). <i>opt-in</i></summary>
+
+| Skill | What it does | From | Default |
+|---|---|---|---|
+| `angular-developer` | Official: modern Angular (v20+) code generation and architecture: signals, standalone components, control flow. | [angular/skills](https://github.com/angular/skills) |  |
+| `angular-new-app` | Official: create a new Angular app with the Angular CLI and current defaults. | [angular/skills](https://github.com/angular/skills) |  |
+
+</details>
+
+<details>
+<summary><b>3d</b> (13) — Three.js, React Three Fiber, shaders, post-processing, 3D performance. <i>opt-in</i></summary>
+
+| Skill | What it does | From | Default |
+|---|---|---|---|
+| `threejs-fundamentals` | Three.js: Scenes, cameras, renderers, the render loop and resizing. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-geometry` | Three.js: Built-in and custom BufferGeometry, instancing. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-materials` | Three.js: PBR and other materials, when to use each. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-lighting` | Three.js: Lights, shadows and environment lighting. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-textures` | Three.js: Texture loading, colour space, UVs and compression. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-animation` | Three.js: Keyframe, skeletal and morph-target animation, AnimationMixer. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-loaders` | Three.js: GLTF, Draco, KTX2 and other loaders. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-shaders` | Three.js: ShaderMaterial, GLSL and custom effects. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-postprocessing` | Three.js: EffectComposer and post-processing passes. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-interaction` | Three.js: Raycasting, pointer events and controls. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-performance` | Three.js: Draw calls, instancing, LOD and profiling. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-react-three-fiber` | Three.js: Three.js in React with React Three Fiber and drei. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+| `threejs-asset-pipeline` | Three.js: Preparing, compressing and shipping 3D assets. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) |  |
+
+</details>
+
+<details>
+<summary><b>mobile</b> (8) — React Native and Expo. <i>opt-in</i></summary>
+
+| Skill | What it does | From | Default |
+|---|---|---|---|
+| `vercel-react-native-skills` | React Native and Expo best practices. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |  |
+| `expo-overview` | Official: Expo overview and how its pieces fit together. | [expo/skills](https://github.com/expo/skills) |  |
+| `expo-project-structure` | Official: how to structure an Expo app. | [expo/skills](https://github.com/expo/skills) |  |
+| `expo-router` | Official: file-based navigation with Expo Router. | [expo/skills](https://github.com/expo/skills) |  |
+| `expo-native-ui` | Official: native-feeling UI in Expo apps. | [expo/skills](https://github.com/expo/skills) |  |
+| `expo-animation` | Official: animation in Expo with Reanimated and friends. | [expo/skills](https://github.com/expo/skills) |  |
+| `expo-data-fetching` | Official: data fetching and caching in Expo apps. | [expo/skills](https://github.com/expo/skills) |  |
+| `expo-design-system` | Official: building a design system for an Expo app. | [expo/skills](https://github.com/expo/skills) |  |
+
+</details>
+
+Run `npx frontend-shakti list` for the live list. The table is generated from the registry with `node scripts/readme-table.js`.
 
 ### 🧪 The testing skill: `frontend-testing`
 
@@ -155,7 +294,8 @@ flowchart LR
 | `-a, --agent` | `claude` (default), `codex`, `cursor`, `agents` (the universal `.agents/skills`), or `all` |
 | `-p, --project` | Install into the current project instead of your home folder |
 | `--dir <path>` | Install into any folder |
-| `--pack <list>` | `core` (default), `design`, `engineering`, `motion`, `testing`, `mobile`, `all` |
+| `--pack <list>` | `core` (default), `design`, `engineering`, `motion`, `quality`, `testing`, `vue`, `svelte`, `angular`, `3d`, `mobile`, `all` |
+| `--no-detect` | Don't add framework packs detected from `./package.json` |
 | `--only <list>` / `--skip <list>` | Pick or drop individual skills |
 | `-f, --force` | Replace same-name skills installed by other tools (backup kept) |
 | `--dry-run` | Show what would change |
@@ -184,6 +324,12 @@ Copies go stale, and redistributing other people's work raises licence problems.
 **Is it only for Claude Code?**
 No. The skills use the open Agent Skills format (`SKILL.md`), so they work in any agent that reads it. Auto-update via hooks is Claude Code only; elsewhere, run `npx frontend-shakti@latest update` yourself or on a schedule.
 
+**Won't 34 skills crowd my agent's context?**
+Agents load only each skill's one-line description up front, and the full skill only when a task needs it. If you want a leaner setup, install a pack (`--pack testing`) or pick skills (`--only …` / `--skip …`).
+
+**I use Vue (or Svelte, Angular, Three.js, Expo). Do I get those skills?**
+Yes. Run `install` inside your project and the matching pack is added automatically, or ask for it: `--pack vue`.
+
 **Will the agent run the whole 8-step process for a one-line fix?**
 No. Step 1 sizes the task, so tiny fixes get a tiny process.
 
@@ -203,7 +349,7 @@ node bin/shakti.js install --dir /tmp/shakti-try --pack all
 
 ## Credits
 
-frontend-shakti stands on the work of the people who wrote these skills. Thank you to [GreenSock](https://github.com/greensock), [pbakaus](https://github.com/pbakaus) (Impeccable), [Leonxlnx](https://github.com/Leonxlnx) (Taste Skill), [Anthropic](https://github.com/anthropics), [Vercel](https://github.com/vercel-labs), [shadcn](https://github.com/shadcn-ui), [Microsoft Playwright](https://github.com/microsoft/playwright-cli), [Jakubantalik](https://github.com/Jakubantalik) (transitions.dev), [Manavarya09](https://github.com/Manavarya09) (designlang) and [DavidHDev](https://github.com/DavidHDev) (React Bits). Each skill is installed from its own repository under its own licence. Please star the originals.
+frontend-shakti stands on the work of the people who wrote these skills. Thank you to [GreenSock](https://github.com/greensock), [pbakaus](https://github.com/pbakaus) (Impeccable), [Leonxlnx](https://github.com/Leonxlnx) (Taste Skill), [Anthropic](https://github.com/anthropics), [Vercel](https://github.com/vercel-labs), [shadcn](https://github.com/shadcn-ui), [Microsoft Playwright](https://github.com/microsoft/playwright-cli), [Jakubantalik](https://github.com/Jakubantalik) (transitions.dev), [Manavarya09](https://github.com/Manavarya09) (designlang) [DavidHDev](https://github.com/DavidHDev) (React Bits), [addyosmani](https://github.com/addyosmani) (Web Quality), [nextlevelbuilder](https://github.com/nextlevelbuilder) (UI UX Pro Max), [wshobson](https://github.com/wshobson), [antfu](https://github.com/antfu), the [Vue](https://github.com/vuejs-ai), [Svelte](https://github.com/sveltejs), [Angular](https://github.com/angular) and [Expo](https://github.com/expo) teams, [CloudAI-X](https://github.com/cloudai-x) (Three.js), [mattpocock](https://github.com/mattpocock) and [obra](https://github.com/obra) (Superpowers). Each skill is installed from its own repository under its own licence. Please star the originals.
 
 ## License
 

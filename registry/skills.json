@@ -4,10 +4,15 @@
   "updated": "2026-11-30",
   "packs": {
     "core": "Everything a frontend agent needs day to day (the default install).",
-    "design": "Art direction, UX craft rules, design-system extraction, interface guidelines.",
-    "engineering": "React / Next.js performance, component architecture, shadcn/ui.",
+    "design": "Art direction, UX craft rules, design intelligence, design-system extraction, interface guidelines.",
+    "engineering": "React / Next.js, component architecture, shadcn/ui, Tailwind CSS, state, build tooling.",
     "motion": "GSAP, CSS transitions, motion tokens, View Transitions.",
-    "testing": "Unit, component, end-to-end, accessibility and visual testing, real-browser QA.",
+    "quality": "Accessibility, Core Web Vitals, performance, SEO and Lighthouse-style audits.",
+    "testing": "Unit, component, end-to-end, accessibility and visual testing, TDD, debugging, real-browser QA.",
+    "vue": "Vue 3, Nuxt, Pinia, Vue Router, UnoCSS, VitePress.",
+    "svelte": "Svelte 5 and SvelteKit (official Svelte team skills).",
+    "angular": "Angular v20+ (official Angular team skills).",
+    "3d": "Three.js, React Three Fiber, shaders, post-processing, 3D performance.",
     "mobile": "React Native and Expo.",
     "all": "Every skill in the registry."
   },
@@ -79,6 +84,90 @@
       "ref": "main",
       "license": "Apache-2.0",
       "homepage": "https://playwright.dev"
+    },
+    "web-quality": {
+      "type": "github",
+      "repo": "addyosmani/web-quality-skills",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://github.com/addyosmani/web-quality-skills"
+    },
+    "ui-ux-pro-max": {
+      "type": "github",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://uupm.cc"
+    },
+    "wshobson-agents": {
+      "type": "github",
+      "repo": "wshobson/agents",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://github.com/wshobson/agents"
+    },
+    "antfu": {
+      "type": "github",
+      "repo": "antfu/skills",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://github.com/antfu/skills"
+    },
+    "vuejs-ai": {
+      "type": "github",
+      "repo": "vuejs-ai/skills",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://github.com/vuejs-ai/skills"
+    },
+    "svelte": {
+      "type": "github",
+      "repo": "sveltejs/ai-tools",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://svelte.dev/docs/ai/skills"
+    },
+    "angular": {
+      "type": "github",
+      "repo": "angular/skills",
+      "ref": "main",
+      "license": "No licence file (official Angular team repo)",
+      "homepage": "https://angular.dev/ai/agent-skills"
+    },
+    "threejs": {
+      "type": "github",
+      "repo": "cloudai-x/threejs-skills",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://github.com/cloudai-x/threejs-skills"
+    },
+    "expo": {
+      "type": "github",
+      "repo": "expo/skills",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://docs.expo.dev"
+    },
+    "agent-browser": {
+      "type": "github",
+      "repo": "vercel-labs/agent-browser",
+      "ref": "main",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/vercel-labs/agent-browser"
+    },
+    "mattpocock": {
+      "type": "github",
+      "repo": "mattpocock/skills",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://github.com/mattpocock/skills"
+    },
+    "superpowers": {
+      "type": "github",
+      "repo": "obra/superpowers",
+      "ref": "main",
+      "license": "MIT",
+      "homepage": "https://github.com/obra/superpowers"
     }
   },
   "skills": [
@@ -87,7 +176,9 @@
       "source": "shakti",
       "path": "skills/shakti",
       "role": "orchestrator",
-      "packs": ["core"],
+      "packs": [
+        "core"
+      ],
       "required": true,
       "summary": "The master skill. Routes every task to the right specialist and carries 5 universal playbooks distilled from all of them."
     },
@@ -96,7 +187,10 @@
       "source": "shakti",
       "path": "skills/frontend-testing",
       "role": "testing",
-      "packs": ["core", "testing"],
+      "packs": [
+        "core",
+        "testing"
+      ],
       "default": true,
       "summary": "Test strategy and recipes: Vitest + Testing Library, MSW, Playwright e2e, axe accessibility, visual regression, CI."
     },
@@ -105,7 +199,10 @@
       "source": "taste-skill",
       "path": "skills/taste-skill",
       "role": "art-direction",
-      "packs": ["core", "design"],
+      "packs": [
+        "core",
+        "design"
+      ],
       "default": true,
       "summary": "Anti-slop art direction: researched directions for type, palette, layout and imagery."
     },
@@ -118,7 +215,10 @@
         "cursor": ".cursor/skills/impeccable"
       },
       "role": "design-craft",
-      "packs": ["core", "design"],
+      "packs": [
+        "core",
+        "design"
+      ],
       "default": true,
       "summary": "Design craft rules plus audit, critique and polish commands for hierarchy, type, colour, spacing and a11y."
     },
@@ -127,7 +227,10 @@
       "source": "anthropic-skills",
       "path": "skills/frontend-design",
       "role": "design-fallback",
-      "packs": ["core", "design"],
+      "packs": [
+        "core",
+        "design"
+      ],
       "default": true,
       "summary": "Anthropic's distinctive, production-grade interface guidance."
     },
@@ -136,7 +239,10 @@
       "source": "designlang",
       "path": "skills/extract-design",
       "role": "reference-extraction",
-      "packs": ["core", "design"],
+      "packs": [
+        "core",
+        "design"
+      ],
       "default": true,
       "summary": "Extract a reference site's design language into tokens, Tailwind, shadcn and CSS variables."
     },
@@ -145,7 +251,10 @@
       "source": "vercel-agent-skills",
       "path": "skills/web-design-guidelines",
       "role": "ui-review",
-      "packs": ["core", "design"],
+      "packs": [
+        "core",
+        "design"
+      ],
       "default": true,
       "summary": "Review UI code against the Web Interface Guidelines (accessibility, performance, UX)."
     },
@@ -154,7 +263,10 @@
       "source": "vercel-agent-skills",
       "path": "skills/react-best-practices",
       "role": "react-performance",
-      "packs": ["core", "engineering"],
+      "packs": [
+        "core",
+        "engineering"
+      ],
       "default": true,
       "summary": "Prioritised React and Next.js performance rules from Vercel Engineering."
     },
@@ -163,7 +275,10 @@
       "source": "vercel-agent-skills",
       "path": "skills/composition-patterns",
       "role": "component-architecture",
-      "packs": ["core", "engineering"],
+      "packs": [
+        "core",
+        "engineering"
+      ],
       "default": true,
       "summary": "React component composition patterns that scale."
     },
@@ -172,7 +287,10 @@
       "source": "shadcn",
       "path": "skills/shadcn",
       "role": "component-library",
-      "packs": ["core", "engineering"],
+      "packs": [
+        "core",
+        "engineering"
+      ],
       "default": true,
       "summary": "Official shadcn/ui skill: components, registries, theming, CLI."
     },
@@ -181,7 +299,10 @@
       "source": "gsap",
       "path": "skills/gsap-core",
       "role": "motion",
-      "packs": ["core", "motion"],
+      "packs": [
+        "core",
+        "motion"
+      ],
       "default": true,
       "summary": "GSAP core API: tweens, easing, stagger, matchMedia and reduced motion."
     },
@@ -190,7 +311,10 @@
       "source": "gsap",
       "path": "skills/gsap-timeline",
       "role": "motion",
-      "packs": ["core", "motion"],
+      "packs": [
+        "core",
+        "motion"
+      ],
       "default": true,
       "summary": "GSAP timelines and sequencing."
     },
@@ -199,7 +323,10 @@
       "source": "gsap",
       "path": "skills/gsap-scrolltrigger",
       "role": "motion",
-      "packs": ["core", "motion"],
+      "packs": [
+        "core",
+        "motion"
+      ],
       "default": true,
       "summary": "Scroll-driven animation, pinning and scrub."
     },
@@ -208,7 +335,10 @@
       "source": "gsap",
       "path": "skills/gsap-plugins",
       "role": "motion",
-      "packs": ["core", "motion"],
+      "packs": [
+        "core",
+        "motion"
+      ],
       "default": true,
       "summary": "Flip, SplitText, Draggable, ScrollSmoother, SVG and physics plugins."
     },
@@ -217,7 +347,10 @@
       "source": "gsap",
       "path": "skills/gsap-utils",
       "role": "motion",
-      "packs": ["core", "motion"],
+      "packs": [
+        "core",
+        "motion"
+      ],
       "default": true,
       "summary": "gsap.utils helpers: clamp, mapRange, snap, wrap, toArray."
     },
@@ -226,7 +359,10 @@
       "source": "gsap",
       "path": "skills/gsap-react",
       "role": "motion",
-      "packs": ["core", "motion"],
+      "packs": [
+        "core",
+        "motion"
+      ],
       "default": true,
       "summary": "GSAP in React and Next.js: useGSAP, refs, cleanup."
     },
@@ -235,7 +371,10 @@
       "source": "gsap",
       "path": "skills/gsap-frameworks",
       "role": "motion",
-      "packs": ["core", "motion"],
+      "packs": [
+        "core",
+        "motion"
+      ],
       "default": true,
       "summary": "GSAP in Vue, Nuxt, Svelte and SvelteKit."
     },
@@ -244,7 +383,10 @@
       "source": "gsap",
       "path": "skills/gsap-performance",
       "role": "motion",
-      "packs": ["core", "motion"],
+      "packs": [
+        "core",
+        "motion"
+      ],
       "default": true,
       "summary": "60fps animation: transforms, batching, avoiding layout thrash."
     },
@@ -253,7 +395,10 @@
       "source": "transitions-dev",
       "path": "skills/transitions-dev",
       "role": "micro-transitions",
-      "packs": ["core", "motion"],
+      "packs": [
+        "core",
+        "motion"
+      ],
       "default": true,
       "summary": "Production CSS transitions for modals, dropdowns, tabs, toasts, page transitions and more."
     },
@@ -262,7 +407,10 @@
       "source": "transitions-dev",
       "path": "skills/transitions-polish",
       "role": "motion-tokens",
-      "packs": ["core", "motion"],
+      "packs": [
+        "core",
+        "motion"
+      ],
       "default": true,
       "summary": "Tune existing motion against duration, distance, scale, blur and easing tokens."
     },
@@ -271,7 +419,9 @@
       "source": "transitions-dev",
       "path": "skills/transitions-ui-generation",
       "role": "motion",
-      "packs": ["motion"],
+      "packs": [
+        "motion"
+      ],
       "summary": "\"AI is generating this\" reveal animations for UI, headlines and images."
     },
     {
@@ -279,7 +429,10 @@
       "source": "vercel-agent-skills",
       "path": "skills/react-view-transitions",
       "role": "page-transitions",
-      "packs": ["motion", "engineering"],
+      "packs": [
+        "motion",
+        "engineering"
+      ],
       "summary": "React View Transitions for route and state changes."
     },
     {
@@ -287,7 +440,10 @@
       "source": "playwright-cli",
       "path": "skills/playwright-cli",
       "role": "browser-qa",
-      "packs": ["core", "testing"],
+      "packs": [
+        "core",
+        "testing"
+      ],
       "default": true,
       "summary": "Drive a real browser: navigate, click, screenshot, read console, write Playwright tests."
     },
@@ -296,7 +452,10 @@
       "source": "anthropic-skills",
       "path": "skills/webapp-testing",
       "role": "browser-qa",
-      "packs": ["core", "testing"],
+      "packs": [
+        "core",
+        "testing"
+      ],
       "default": true,
       "summary": "Test local web apps with Python Playwright scripts and server lifecycle management."
     },
@@ -305,8 +464,545 @@
       "source": "vercel-agent-skills",
       "path": "skills/react-native-skills",
       "role": "mobile",
-      "packs": ["mobile"],
+      "packs": [
+        "mobile"
+      ],
       "summary": "React Native and Expo best practices."
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "ui-ux-pro-max",
+      "path": ".claude/skills/ui-ux-pro-max",
+      "role": "design-intelligence",
+      "packs": [
+        "core",
+        "design"
+      ],
+      "summary": "Searchable design data: styles, palettes and font pairings by product type, UX rules and per-stack guidance.",
+      "default": true
+    },
+    {
+      "name": "design-system",
+      "source": "ui-ux-pro-max",
+      "path": ".claude/skills/design-system",
+      "role": "design-system",
+      "packs": [
+        "design"
+      ],
+      "summary": "Token architecture and component specs for building a design system."
+    },
+    {
+      "name": "ui-styling",
+      "source": "ui-ux-pro-max",
+      "path": ".claude/skills/ui-styling",
+      "role": "ui-styling",
+      "packs": [
+        "design"
+      ],
+      "summary": "Accessible UI styling with shadcn/ui and Tailwind CSS, including theming and dark mode."
+    },
+    {
+      "name": "tailwind-design-system",
+      "source": "wshobson-agents",
+      "path": "plugins/frontend-mobile-development/skills/tailwind-design-system",
+      "role": "styling",
+      "packs": [
+        "core",
+        "engineering"
+      ],
+      "summary": "Tailwind CSS v4 design systems: CSS-first @theme tokens, component variants, dark mode, migration from v3.",
+      "default": true
+    },
+    {
+      "name": "nextjs-app-router-patterns",
+      "source": "wshobson-agents",
+      "path": "plugins/frontend-mobile-development/skills/nextjs-app-router-patterns",
+      "role": "nextjs",
+      "packs": [
+        "core",
+        "engineering"
+      ],
+      "summary": "Next.js App Router patterns: layouts, Server Components, streaming, route handlers, Server Actions.",
+      "default": true
+    },
+    {
+      "name": "react-state-management",
+      "source": "wshobson-agents",
+      "path": "plugins/frontend-mobile-development/skills/react-state-management",
+      "role": "state",
+      "packs": [
+        "engineering"
+      ],
+      "summary": "Choosing and using React state: local, context, Zustand, Redux Toolkit, Jotai, TanStack Query."
+    },
+    {
+      "name": "vite",
+      "source": "antfu",
+      "path": "skills/vite",
+      "role": "build-tooling",
+      "packs": [
+        "engineering",
+        "vue"
+      ],
+      "summary": "Vite config, plugins, SSR and library mode, by Anthony Fu."
+    },
+    {
+      "name": "deploy-to-vercel",
+      "source": "vercel-agent-skills",
+      "path": "skills/deploy-to-vercel",
+      "role": "deploy",
+      "packs": [
+        "engineering"
+      ],
+      "summary": "Deploy a frontend to Vercel and share a preview URL."
+    },
+    {
+      "name": "web-quality-audit",
+      "source": "web-quality",
+      "path": "skills/web-quality-audit",
+      "role": "quality-audit",
+      "packs": [
+        "core",
+        "quality"
+      ],
+      "summary": "Lighthouse-style audit across performance, accessibility, SEO and best practices, with prioritised fixes.",
+      "default": true
+    },
+    {
+      "name": "accessibility",
+      "source": "web-quality",
+      "path": "skills/accessibility",
+      "role": "accessibility",
+      "packs": [
+        "core",
+        "quality"
+      ],
+      "summary": "WCAG audits and fixes: semantics, keyboard, screen readers, contrast, forms.",
+      "default": true
+    },
+    {
+      "name": "core-web-vitals",
+      "source": "web-quality",
+      "path": "skills/core-web-vitals",
+      "role": "web-vitals",
+      "packs": [
+        "core",
+        "quality"
+      ],
+      "summary": "Diagnose and fix LCP, INP and CLS using field data and traces.",
+      "default": true
+    },
+    {
+      "name": "performance",
+      "source": "web-quality",
+      "path": "skills/performance",
+      "role": "performance",
+      "packs": [
+        "core",
+        "quality"
+      ],
+      "summary": "Loading speed and runtime performance: resources, images, fonts, JavaScript cost, caching.",
+      "default": true
+    },
+    {
+      "name": "best-practices",
+      "source": "web-quality",
+      "path": "skills/best-practices",
+      "role": "web-best-practices",
+      "packs": [
+        "core",
+        "quality"
+      ],
+      "summary": "Security headers, modern APIs, browser compatibility and code-quality checks from Lighthouse.",
+      "default": true
+    },
+    {
+      "name": "seo",
+      "source": "web-quality",
+      "path": "skills/seo",
+      "role": "seo",
+      "packs": [
+        "core",
+        "quality"
+      ],
+      "summary": "Technical SEO for frontends: meta tags, structured data, crawlability, sitemaps.",
+      "default": true
+    },
+    {
+      "name": "tdd",
+      "source": "mattpocock",
+      "path": "skills/engineering/tdd",
+      "role": "tdd",
+      "packs": [
+        "core",
+        "testing"
+      ],
+      "summary": "Test-driven development loop (red, green, refactor) by Matt Pocock.",
+      "default": true
+    },
+    {
+      "name": "systematic-debugging",
+      "source": "superpowers",
+      "path": "skills/systematic-debugging",
+      "role": "debugging",
+      "packs": [
+        "core",
+        "testing"
+      ],
+      "summary": "Find the root cause before fixing: reproduce, isolate, hypothesise, verify.",
+      "default": true
+    },
+    {
+      "name": "verification-before-completion",
+      "source": "superpowers",
+      "path": "skills/verification-before-completion",
+      "role": "verification",
+      "packs": [
+        "core",
+        "testing"
+      ],
+      "summary": "Run the checks and show the evidence before claiming work is done.",
+      "default": true
+    },
+    {
+      "name": "agent-browser",
+      "source": "agent-browser",
+      "path": "skills/agent-browser",
+      "role": "browser-qa",
+      "packs": [
+        "testing"
+      ],
+      "summary": "Vercel's fast browser automation CLI for agents (alternative to playwright-cli)."
+    },
+    {
+      "name": "vue-best-practices",
+      "source": "vuejs-ai",
+      "path": "skills/vue-best-practices",
+      "role": "framework-vue",
+      "packs": [
+        "vue"
+      ],
+      "summary": "Vue 3 best practices: Composition API, reactivity, components, performance."
+    },
+    {
+      "name": "vue-router-best-practices",
+      "source": "vuejs-ai",
+      "path": "skills/vue-router-best-practices",
+      "role": "framework-vue",
+      "packs": [
+        "vue"
+      ],
+      "summary": "Vue Router patterns: typed routes, guards, lazy loading, data loading."
+    },
+    {
+      "name": "vue-pinia-best-practices",
+      "source": "vuejs-ai",
+      "path": "skills/vue-pinia-best-practices",
+      "role": "framework-vue",
+      "packs": [
+        "vue"
+      ],
+      "summary": "Pinia store design, composition stores, SSR and testing."
+    },
+    {
+      "name": "vue-debug-guides",
+      "source": "vuejs-ai",
+      "path": "skills/vue-debug-guides",
+      "role": "framework-vue",
+      "packs": [
+        "vue"
+      ],
+      "summary": "Debugging guides for common Vue reactivity, rendering and hydration bugs."
+    },
+    {
+      "name": "create-adaptable-composable",
+      "source": "vuejs-ai",
+      "path": "skills/create-adaptable-composable",
+      "role": "framework-vue",
+      "packs": [
+        "vue"
+      ],
+      "summary": "Writing reusable Vue composables that accept refs, getters or plain values."
+    },
+    {
+      "name": "nuxt",
+      "source": "antfu",
+      "path": "skills/nuxt",
+      "role": "framework-vue",
+      "packs": [
+        "vue"
+      ],
+      "summary": "Nuxt: file-based routing, server routes, modules, data fetching, deployment. By Anthony Fu."
+    },
+    {
+      "name": "pinia",
+      "source": "antfu",
+      "path": "skills/pinia",
+      "role": "framework-vue",
+      "packs": [
+        "vue"
+      ],
+      "summary": "Pinia reference from the official docs. By Anthony Fu."
+    },
+    {
+      "name": "unocss",
+      "source": "antfu",
+      "path": "skills/unocss",
+      "role": "framework-vue",
+      "packs": [
+        "vue"
+      ],
+      "summary": "UnoCSS atomic CSS engine: presets, rules, shortcuts. By Anthony Fu."
+    },
+    {
+      "name": "vitepress",
+      "source": "antfu",
+      "path": "skills/vitepress",
+      "role": "framework-vue",
+      "packs": [
+        "vue"
+      ],
+      "summary": "VitePress docs sites: config, theming, Markdown extensions. By Anthony Fu."
+    },
+    {
+      "name": "svelte-code-writer",
+      "source": "svelte",
+      "path": "tools/skills/svelte-code-writer",
+      "role": "framework-svelte",
+      "packs": [
+        "svelte"
+      ],
+      "summary": "Official: Svelte 5 docs lookup and an autofixer for .svelte and .svelte.ts files."
+    },
+    {
+      "name": "svelte-core-bestpractices",
+      "source": "svelte",
+      "path": "tools/skills/svelte-core-bestpractices",
+      "role": "framework-svelte",
+      "packs": [
+        "svelte"
+      ],
+      "summary": "Official: Svelte 5 runes, reactivity and component best practices."
+    },
+    {
+      "name": "angular-developer",
+      "source": "angular",
+      "path": "angular-developer",
+      "role": "framework-angular",
+      "packs": [
+        "angular"
+      ],
+      "summary": "Official: modern Angular (v20+) code generation and architecture: signals, standalone components, control flow."
+    },
+    {
+      "name": "angular-new-app",
+      "source": "angular",
+      "path": "angular-new-app",
+      "role": "framework-angular",
+      "packs": [
+        "angular"
+      ],
+      "summary": "Official: create a new Angular app with the Angular CLI and current defaults."
+    },
+    {
+      "name": "threejs-fundamentals",
+      "source": "threejs",
+      "path": "skills/threejs-fundamentals",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: Scenes, cameras, renderers, the render loop and resizing."
+    },
+    {
+      "name": "threejs-geometry",
+      "source": "threejs",
+      "path": "skills/threejs-geometry",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: Built-in and custom BufferGeometry, instancing."
+    },
+    {
+      "name": "threejs-materials",
+      "source": "threejs",
+      "path": "skills/threejs-materials",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: PBR and other materials, when to use each."
+    },
+    {
+      "name": "threejs-lighting",
+      "source": "threejs",
+      "path": "skills/threejs-lighting",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: Lights, shadows and environment lighting."
+    },
+    {
+      "name": "threejs-textures",
+      "source": "threejs",
+      "path": "skills/threejs-textures",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: Texture loading, colour space, UVs and compression."
+    },
+    {
+      "name": "threejs-animation",
+      "source": "threejs",
+      "path": "skills/threejs-animation",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: Keyframe, skeletal and morph-target animation, AnimationMixer."
+    },
+    {
+      "name": "threejs-loaders",
+      "source": "threejs",
+      "path": "skills/threejs-loaders",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: GLTF, Draco, KTX2 and other loaders."
+    },
+    {
+      "name": "threejs-shaders",
+      "source": "threejs",
+      "path": "skills/threejs-shaders",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: ShaderMaterial, GLSL and custom effects."
+    },
+    {
+      "name": "threejs-postprocessing",
+      "source": "threejs",
+      "path": "skills/threejs-postprocessing",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: EffectComposer and post-processing passes."
+    },
+    {
+      "name": "threejs-interaction",
+      "source": "threejs",
+      "path": "skills/threejs-interaction",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: Raycasting, pointer events and controls."
+    },
+    {
+      "name": "threejs-performance",
+      "source": "threejs",
+      "path": "skills/threejs-performance",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: Draw calls, instancing, LOD and profiling."
+    },
+    {
+      "name": "threejs-react-three-fiber",
+      "source": "threejs",
+      "path": "skills/threejs-react-three-fiber",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: Three.js in React with React Three Fiber and drei."
+    },
+    {
+      "name": "threejs-asset-pipeline",
+      "source": "threejs",
+      "path": "skills/threejs-asset-pipeline",
+      "role": "3d",
+      "packs": [
+        "3d"
+      ],
+      "summary": "Three.js: Preparing, compressing and shipping 3D assets."
+    },
+    {
+      "name": "expo-overview",
+      "source": "expo",
+      "path": "plugins/expo/skills/expo-overview",
+      "role": "mobile",
+      "packs": [
+        "mobile"
+      ],
+      "summary": "Official: Expo overview and how its pieces fit together."
+    },
+    {
+      "name": "expo-project-structure",
+      "source": "expo",
+      "path": "plugins/expo/skills/expo-project-structure",
+      "role": "mobile",
+      "packs": [
+        "mobile"
+      ],
+      "summary": "Official: how to structure an Expo app."
+    },
+    {
+      "name": "expo-router",
+      "source": "expo",
+      "path": "plugins/expo/skills/expo-router",
+      "role": "mobile",
+      "packs": [
+        "mobile"
+      ],
+      "summary": "Official: file-based navigation with Expo Router."
+    },
+    {
+      "name": "expo-native-ui",
+      "source": "expo",
+      "path": "plugins/expo/skills/expo-native-ui",
+      "role": "mobile",
+      "packs": [
+        "mobile"
+      ],
+      "summary": "Official: native-feeling UI in Expo apps."
+    },
+    {
+      "name": "expo-animation",
+      "source": "expo",
+      "path": "plugins/expo/skills/expo-animation",
+      "role": "mobile",
+      "packs": [
+        "mobile"
+      ],
+      "summary": "Official: animation in Expo with Reanimated and friends."
+    },
+    {
+      "name": "expo-data-fetching",
+      "source": "expo",
+      "path": "plugins/expo/skills/expo-data-fetching",
+      "role": "mobile",
+      "packs": [
+        "mobile"
+      ],
+      "summary": "Official: data fetching and caching in Expo apps."
+    },
+    {
+      "name": "expo-design-system",
+      "source": "expo",
+      "path": "plugins/expo/skills/expo-design-system",
+      "role": "mobile",
+      "packs": [
+        "mobile"
+      ],
+      "summary": "Official: building a design system for an Expo app."
     }
   ]
 }

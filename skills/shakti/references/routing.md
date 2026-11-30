@@ -22,6 +22,36 @@ Use the **primary** skill when it is installed. If it isn't, use the **fallback*
 | Test strategy | `frontend-testing` | Testing Library and Playwright docs | Writing or setting up tests |
 | Browser QA | `playwright-cli` | `webapp-testing`, then `playbooks/browser-qa.md` | Screenshots, console, flows, responsive checks |
 | Scripted app testing | `webapp-testing` | `playwright-cli` | Tests that start and stop a local server |
+| Design intelligence | `ui-ux-pro-max` | `playbooks/art-direction.md` §4–5 | Looking up styles, palettes and font pairings for a product type |
+| Design system | `design-system`, `ui-styling` | `playbooks/design-craft.md` §3–5 | Token architecture, component specs, shadcn + Tailwind styling |
+| Tailwind CSS | `tailwind-design-system` | `shadcn` theming rules in `playbooks/react-engineering.md` §9 | Tailwind v4 tokens, variants, dark mode, v3 → v4 migration |
+| Next.js App Router | `nextjs-app-router-patterns` | `playbooks/react-engineering.md`; in Next.js 16.3+ also read `node_modules/next/dist/docs/` and the `AGENTS.md` that `next dev` writes | Layouts, streaming, route handlers, Server Actions |
+| State management | `react-state-management` | `playbooks/react-engineering.md` §4–5 | Choosing between local state, context, Zustand, Redux, TanStack Query |
+| Build tooling | `vite` | The project's Vite docs | Vite config, plugins, SSR, library mode |
+| Web quality audit | `web-quality-audit` | `quality-gates.md` | A full pass before shipping: performance, a11y, SEO, best practices |
+| Accessibility | `accessibility` | `component-checklist.md` + `frontend-testing` a11y recipes | WCAG fixes, keyboard, screen readers |
+| Core Web Vitals | `core-web-vitals`, `performance` | `quality-gates.md` performance table | Slow LCP, janky INP, layout shift, heavy bundles |
+| SEO | `seo` | `quality-gates.md` SEO section | Public pages: meta, structured data, crawlability |
+| Security and modern APIs | `best-practices` | `quality-gates.md` code health | Headers, deprecated APIs, browser compatibility |
+| Test-first work | `tdd` | `frontend-testing` | Logic-heavy features and every bug fix |
+| Debugging | `systematic-debugging` | Reproduce → isolate → fix → verify | Any bug you can't explain in one sentence |
+| Done means verified | `verification-before-completion` | SKILL.md step 8 | Before you tell the user anything is finished |
+| Browser automation (alt) | `agent-browser` | `playwright-cli` | When the project or user prefers Vercel's agent-browser |
+| Deploy previews | `deploy-to-vercel` | The host's own CLI | Sharing a preview URL |
+
+## Framework packs
+
+Opt-in packs for non-React stacks. `npx frontend-shakti install` adds them automatically when `package.json` uses the framework. When one is installed, its skills outrank the React-specific rules above for code in that framework; the design, motion, quality and testing rules still apply.
+
+| Stack | Skills | Pack |
+|---|---|---|
+| Vue 3 / Nuxt | `vue-best-practices`, `vue-router-best-practices`, `vue-pinia-best-practices`, `vue-debug-guides`, `create-adaptable-composable`, `nuxt`, `pinia`, `unocss`, `vitepress` | `vue` |
+| Svelte 5 / SvelteKit | `svelte-code-writer`, `svelte-core-bestpractices` (official) | `svelte` |
+| Angular v20+ | `angular-developer`, `angular-new-app` (official) | `angular` |
+| Three.js / R3F | `threejs-fundamentals`, `-geometry`, `-materials`, `-lighting`, `-textures`, `-animation`, `-loaders`, `-shaders`, `-postprocessing`, `-interaction`, `-performance`, `-react-three-fiber`, `-asset-pipeline` | `3d` |
+| React Native / Expo | `vercel-react-native-skills`, `expo-overview`, `expo-project-structure`, `expo-router`, `expo-native-ui`, `expo-animation`, `expo-data-fetching`, `expo-design-system` (official) | `mobile` |
+
+GSAP works in every stack: use `gsap-frameworks` for Vue and Svelte. Keep 3D out of the LCP element and lazy-load it, as with any WebGL effect.
 
 ## Fallback motion tokens
 

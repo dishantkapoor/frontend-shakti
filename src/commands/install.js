@@ -1,4 +1,5 @@
 import { list } from '../lib/args.js';
+import { detectPacks } from '../lib/detect.js';
 import { syncTarget } from '../lib/installer.js';
 import { c } from '../lib/log.js';
 import { loadRegistry, selectSkills } from '../lib/registry.js';
@@ -15,6 +16,14 @@ export async function install(flags, log) {
   };
 
   const { registry, origin } = await loadRegistry({ offline: !!flags.offline, log });
+
+  if (flags.detect !== false && !selection.only.length && !selection.packs.includes('all')) {
+    for (const { pack, label, dep } of detectPacks()) {
+      if (selection.packs.includes(pack) || !registry.packs?.[pack]) continue;
+      selection.packs.push(pack);
+      log.info(`Detected ${label} (${dep} in package.json): adding the ${c.bold(pack)} pack. Skip with --no-detect.`);
+    }
+  }
   const skills = selectSkills(registry, selection);
 
   log.step(`Installing ${skills.length} skill${skills.length === 1 ? "" : "s"} ${c.dim(`(packs: ${selection.only.length ? 'custom' : selection.packs.join(', ')}, registry: ${origin})`)}`);

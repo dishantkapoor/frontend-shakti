@@ -25,7 +25,9 @@ ${c.bold('Options')}
   -a, --agent <list>   claude (default), codex, cursor, agents, or all — comma separated
   -p, --project        Install into the current project instead of your home folder
       --dir <path>     Install into a custom skills folder
-      --pack <list>    core (default), design, engineering, motion, testing, mobile, all
+      --pack <list>    core (default), design, engineering, motion, quality, testing,
+                       vue, svelte, angular, 3d, mobile, all
+      --no-detect      Don't add framework packs detected from ./package.json
       --only <list>    Install only these skills (shakti itself is always included)
       --skip <list>    Leave these skills out
   -f, --force          Replace skills of the same name installed by other tools (backup kept)
@@ -38,7 +40,8 @@ ${c.bold('Options')}
 ${c.bold('Examples')}
   npx frontend-shakti install
   npx frontend-shakti install --agent claude,cursor --pack all
-  npx frontend-shakti install --project --skip vercel-react-native-skills
+  npx frontend-shakti install --project            # in a Vue app, adds the vue pack automatically
+  npx frontend-shakti install --pack 3d --skip seo
   npx frontend-shakti@latest update
 `;
 

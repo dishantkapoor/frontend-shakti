@@ -117,3 +117,27 @@ test('targets: agents and directories', () => {
   const [d] = resolveTargets({ agents: ['cursor'], dir: 'x', cwd: '/p' });
   assert.equal(d.dir, resolve('/p', 'x'));
 });
+
+test('detect: framework packs come from package.json dependencies', async () => {
+  const { detectPacks } = await import('../src/lib/detect.js');
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const dir = mkdtempSync(join(tmpdir(), 'shakti-detect-'));
+  try {
+    assert.deepEqual(detectPacks(dir), []);
+    writeFileSync(join(dir, 'package.json'), JSON.stringify({ dependencies: { nuxt: '4', three: '1' }, devDependencies: { svelte: '5' } }));
+    assert.deepEqual(detectPacks(dir).map((d) => d.pack), ['vue', 'svelte', '3d']);
+    writeFileSync(join(dir, 'package.json'), '{ broken');
+    assert.deepEqual(detectPacks(dir), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('registry: every pack named by a skill is declared, and framework packs stay opt-in', () => {
+  const reg = loadBundledRegistry();
+  for (const s of reg.skills) for (const p of s.packs) assert.ok(reg.packs[p], `${s.name}: undeclared pack ${p}`);
+  const optIn = ['vue', 'svelte', 'angular', '3d', 'mobile'];
+  const leaked = reg.skills.filter((s) => s.default && s.packs.every((p) => optIn.includes(p) || p === 'core') && s.packs.some((p) => optIn.includes(p)));
+  assert.deepEqual(leaked.map((s) => s.name), []);
+});

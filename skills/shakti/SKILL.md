@@ -40,6 +40,7 @@ Match ceremony to size. A one-line fix does not get a design brief.
 ## 2. Understand before you touch anything
 
 - **Read the project first**: framework, router, styling system (Tailwind, CSS Modules, vanilla), component library, existing tokens, fonts, icon set, test runner, linter, package manager. *The project's conventions beat your preferences and every skill's defaults.*
+- **Vue, Svelte, Angular, Three.js or React Native?** Use that framework pack's skills for framework code (see the framework table in [references/routing.md](references/routing.md)). Everything else in this workflow still applies.
 - **Reference site or brand given?** Run `extract-design` on it and build on the extracted tokens.
 - **Missing a fact that changes the design?** (audience, primary action, real content, brand constraints) Ask one short question. Otherwise assume, write the assumption down, and keep moving.
 
@@ -71,7 +72,7 @@ Match ceremony to size. A one-line fix does not get a design brief.
 
 ## 6. Test
 
-Use `frontend-testing` for strategy and recipes. At minimum:
+Use `frontend-testing` for strategy and recipes, `tdd` for test-first work on logic and bug fixes, and `systematic-debugging` when something fails for a reason you can't name. At minimum:
 - **Component tests** for logic and states (Vitest or Jest with Testing Library, queried by role).
 - **An end-to-end test** for each critical user flow (Playwright).
 - **An automated accessibility scan** on every page you built (axe).
@@ -91,9 +92,10 @@ Use `playwright-cli` (or `webapp-testing` when you need a scripted server lifecy
 
 ## 8. Audit and report
 
-1. Run `impeccable` audit (or critique) and `web-design-guidelines` on the result; without them, run the audit procedure in [playbooks/design-craft.md](playbooks/design-craft.md). Fix what they flag.
+1. Run `impeccable` audit (or critique) and `web-design-guidelines` on the result; without them, run the audit procedure in [playbooks/design-craft.md](playbooks/design-craft.md). On Standard and Large tasks also run `web-quality-audit` (accessibility, Core Web Vitals, SEO, best practices). Fix what they flag.
 2. Check [references/quality-gates.md](references/quality-gates.md): accessibility, performance, responsive, SEO basics, code health.
-3. Report to the user in this shape:
+3. Follow `verification-before-completion`: every claim in the report needs evidence you produced in this session.
+4. Report to the user in this shape:
    - **Built**: what changed, file by file in one line each
    - **Skills used**: which skills drove which decisions
    - **Verified**: the tests you ran with their results, the screenshots you took, the console state
