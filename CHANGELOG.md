@@ -9,8 +9,12 @@ All notable changes to this project are documented here. The format follows [Kee
 - Five universal playbooks inside `shakti` (art direction, design craft, React engineering, motion, browser QA) that distil the lessons of every skill in the registry, so Shakti works even when the specialists aren't installed.
 - Project logo.
 - `frontend-testing` skill: strategy plus recipes for Vitest, Testing Library, MSW, Playwright, axe, visual regression and CI.
-- A registry of 76 skills from 21 upstream repos, grouped into packs: core, design, engineering, motion, quality, testing, and opt-in framework packs for Vue, Svelte, Angular, Three.js and React Native / Expo.
-- Framework detection: `install` adds the matching framework pack when `./package.json` uses Vue, Nuxt, Svelte, Angular, Three.js, Expo or React Native (`--no-detect` to skip).
+- A registry of 78 skills from 22 upstream repos, grouped into packs: core, design, engineering, motion, quality, testing, and opt-in packs for Vue, Svelte, Angular, Three.js, React Native / Expo and desktop apps.
+- Skill atlas: every install, update and remove writes `shakti/ATLAS.md`, a token-costed map of every installed skill and its reference files; `shakti atlas` rebuilds it on demand.
+- Task recipes and a context budget in `shakti`, so the agent opens only the files each step needs.
+- `frontend-qa` skill: exploratory edge-case testing with a 195-case catalogue, charters, evidence-first bug reports and regression tests. Uses agent-browser (with its dogfood guide) or playwright-cli.
+- `agent-browser` in the default install, and Vercel's `agent-desktop` in an opt-in `desktop` pack.
+- Framework detection: `install` adds the matching framework pack when `./package.json` uses Vue, Nuxt, Svelte, Angular, Three.js, Expo, React Native, Electron or Tauri (`--no-detect` to skip).
 - CLI commands: `install`, `update`, `list`, `status`, `remove`, `autoupdate`.
 - Support for Claude Code, OpenAI Codex, Cursor and the universal `.agents/skills` folder, globally or per project.
 - A live registry loaded from GitHub, with the bundled copy as a fallback.

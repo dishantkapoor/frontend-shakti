@@ -31,6 +31,7 @@ for (const skill of readdirSync(root)) {
       const text = readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '');
       for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
         if (/^(https?:|mailto:|#)/.test(target)) continue;
+        if (/(^|\/)ATLAS\.md$/.test(target)) continue; // generated at install time
         const path = resolve(dirname(file), target.split('#')[0]);
         if (!existsSync(path)) broken.push(`${file.slice(root.length + 1)} → ${target}`);
       }

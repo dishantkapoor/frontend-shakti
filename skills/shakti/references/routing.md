@@ -36,7 +36,9 @@ Use the **primary** skill when it is installed. If it isn't, use the **fallback*
 | Test-first work | `tdd` | `frontend-testing` | Logic-heavy features and every bug fix |
 | Debugging | `systematic-debugging` | Reproduce → isolate → fix → verify | Any bug you can't explain in one sentence |
 | Done means verified | `verification-before-completion` | SKILL.md step 8 | Before you tell the user anything is finished |
-| Browser automation (alt) | `agent-browser` | `playwright-cli` | When the project or user prefers Vercel's agent-browser |
+| Browser automation | `agent-browser` or `playwright-cli` (whichever CLI is installed) | `playbooks/browser-qa.md` §7 script | Driving the browser; `agent-browser skills get dogfood` for its exploratory QA guide |
+| Edge-case QA | `frontend-qa` | `playbooks/browser-qa.md` | "QA this", "try to break it", before shipping |
+| Desktop apps | `agent-desktop` | `agent-browser` (Electron only) | Electron, Tauri or native app UIs, through the OS accessibility tree |
 | Deploy previews | `deploy-to-vercel` | The host's own CLI | Sharing a preview URL |
 
 ## Framework packs

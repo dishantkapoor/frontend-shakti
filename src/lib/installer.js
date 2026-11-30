@@ -6,6 +6,7 @@ import { parseFrontmatter } from './frontmatter.js';
 import { emptyLock, readLock, writeLock } from './lock.js';
 import { skillPathFor } from './registry.js';
 import { defaultFetcher, latestSha } from './sources.js';
+import { writeAtlas } from './atlas.js';
 
 function hashFiles(files) {
   const h = createHash('sha256');
@@ -169,6 +170,7 @@ export async function syncTarget({
   if (!dryRun) {
     lock.lastUpdate = new Date().toISOString();
     writeLock(target.dir, lock);
+    writeAtlas(target.dir, registry);
   }
   return { results, lock };
 }
@@ -190,5 +192,6 @@ export function removeSkills({ target, names, all = false }) {
   }
   if (all || Object.keys(lock.skills).length === 0) rmSync(join(target.dir, '.shakti-lock.json'), { force: true });
   else writeLock(target.dir, lock);
+  writeAtlas(target.dir);
   return results;
 }

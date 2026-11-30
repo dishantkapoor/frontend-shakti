@@ -9,6 +9,7 @@ const RULES = [
   { pack: 'angular', deps: ['@angular/core'], label: 'Angular' },
   { pack: '3d', deps: ['three', '@react-three/fiber'], label: 'Three.js' },
   { pack: 'mobile', deps: ['expo', 'react-native'], label: 'React Native / Expo' },
+  { pack: 'desktop', deps: ['electron', '@tauri-apps/api', '@tauri-apps/cli'], label: 'Electron / Tauri' },
 ];
 
 /** Returns [{ pack, label, dep }] for the frameworks found in ./package.json. */

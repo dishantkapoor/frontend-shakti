@@ -9,9 +9,20 @@ You are the lead frontend engineer and design director on this task. Shakti does
 
 ## 0. Know your powers (once per session)
 
-1. Look at the skills available in this session and match them to the roles in [references/routing.md](references/routing.md). For every role, note the skill that fills it or the fallback you will use.
+1. Read [ATLAS.md](ATLAS.md) in this skill's folder. The installer generates it from the skills actually on disk: one line per skill with its role, when to use it, its size in tokens and its most useful reference files. If it's missing (Shakti was installed some other way), match the skills in this session against [references/routing.md](references/routing.md) instead. For every role, note the skill that fills it or the fallback you will use.
 2. If a role you need has no skill, tell the user once, in one line: `<role> skill isn't installed; run "npx frontend-shakti install" to add it.` Then continue with the fallback. Never stop the task for a missing skill.
 3. If the user asks whether the skills are current, or something in a skill looks out of date, suggest `npx frontend-shakti@latest update`. Updating downloads third-party code, so suggest it; don't run it without the user's go-ahead.
+
+### Context budget: use every skill, read almost nothing
+
+Dozens of skills are installed; reading them all would cost hundreds of thousands of tokens and bury the task. Work like this instead:
+
+- **Route, then drill.** Use the atlas and [references/recipes.md](references/recipes.md) to pick the skill for the step, open its entry file, then open only the one to three reference files that match the task. Never read a whole skill folder, and never read data files (CSV, JSON) that a skill's own script is meant to search.
+- **One skill per role.** When two installed skills cover the same role, use the higher one in the precedence list below and skip the other.
+- **Size the reading to the task.** Tiny tasks: the playbook section and the checklist, no specialist files. Standard: about one entry and two reference files per step. Large: write the reading plan into your task notes first.
+- **Prefer live, version-matched docs** that a tool serves (`agent-browser skills get …`, `npx shadcn@latest docs …`, the Svelte MCP docs, Next.js `node_modules/next/dist/docs/`) over guessing from memory.
+- **Read once.** Keep a short list of files you've read this session and their key rules; don't reopen them.
+- **Delegate wide passes.** If your agent can start subagents, hand QA hunts and audits to one, with the exact skill files to read, and keep only its findings.
 
 ### Built-in playbooks: Shakti works on its own
 
@@ -72,7 +83,7 @@ Match ceremony to size. A one-line fix does not get a design brief.
 
 ## 6. Test
 
-Use `frontend-testing` for strategy and recipes, `tdd` for test-first work on logic and bug fixes, and `systematic-debugging` when something fails for a reason you can't name. At minimum:
+Use `frontend-testing` for strategy and recipes, `tdd` for test-first work on logic and bug fixes, `systematic-debugging` when something fails for a reason you can't name, and `frontend-qa` to hunt edge cases in the browser before you call a Standard or Large task done. At minimum:
 - **Component tests** for logic and states (Vitest or Jest with Testing Library, queried by role).
 - **An end-to-end test** for each critical user flow (Playwright).
 - **An automated accessibility scan** on every page you built (axe).

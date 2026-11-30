@@ -7,6 +7,7 @@ import { listSkills } from './commands/list.js';
 import { status } from './commands/status.js';
 import { remove } from './commands/remove.js';
 import { autoupdate } from './commands/autoupdate.js';
+import { atlas } from './commands/atlas.js';
 
 const HELP = `${BANNER}
 
@@ -20,6 +21,7 @@ ${c.bold('Commands')}
   status             Check installs, freshness and the tools the skills rely on (alias: doctor)
   remove <names…>    Remove skills shakti installed (--all for everything)
   autoupdate on|off  Refresh skills automatically, once a day, when Claude Code starts
+  atlas              Rebuild the skill map (ATLAS.md) after installing other skills by hand
 
 ${c.bold('Options')}
   -a, --agent <list>   claude (default), codex, cursor, agents, or all — comma separated
@@ -77,6 +79,8 @@ export async function main(argv) {
         return await remove(flags, rest, log);
       case 'autoupdate':
         return await autoupdate(rest, log);
+      case 'atlas':
+        return await atlas(flags, log);
       default:
         log.error(`Unknown command "${command}". Run "shakti --help".`);
         return 1;

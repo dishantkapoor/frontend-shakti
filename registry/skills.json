@@ -14,6 +14,7 @@
     "angular": "Angular v20+ (official Angular team skills).",
     "3d": "Three.js, React Three Fiber, shaders, post-processing, 3D performance.",
     "mobile": "React Native and Expo.",
+    "desktop": "Desktop apps (Electron, Tauri, native) driven through OS accessibility trees.",
     "all": "Every skill in the registry."
   },
   "sources": {
@@ -168,6 +169,13 @@
       "ref": "main",
       "license": "MIT",
       "homepage": "https://github.com/obra/superpowers"
+    },
+    "agent-desktop": {
+      "type": "github",
+      "repo": "vercel-labs/agent-desktop",
+      "ref": "main",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/vercel-labs/agent-desktop"
     }
   },
   "skills": [
@@ -193,6 +201,18 @@
       ],
       "default": true,
       "summary": "Test strategy and recipes: Vitest + Testing Library, MSW, Playwright e2e, axe accessibility, visual regression, CI."
+    },
+    {
+      "name": "frontend-qa",
+      "source": "shakti",
+      "path": "skills/frontend-qa",
+      "role": "edge-case-qa",
+      "packs": [
+        "core",
+        "testing"
+      ],
+      "default": true,
+      "summary": "Exploratory edge-case testing: a 150+ case catalogue, charters, a browser-driven hunt and a bug report with evidence."
     },
     {
       "name": "design-taste-frontend",
@@ -670,9 +690,11 @@
       "path": "skills/agent-browser",
       "role": "browser-qa",
       "packs": [
+        "core",
         "testing"
       ],
-      "summary": "Vercel's fast browser automation CLI for agents (alternative to playwright-cli)."
+      "summary": "Vercel's fast browser CLI for agents, with a built-in exploratory QA (dogfood) guide served by the CLI.",
+      "default": true
     },
     {
       "name": "vue-best-practices",
@@ -1003,6 +1025,16 @@
         "mobile"
       ],
       "summary": "Official: building a design system for an Expo app."
+    },
+    {
+      "name": "agent-desktop",
+      "source": "agent-desktop",
+      "path": "skills/agent-desktop",
+      "role": "desktop-qa",
+      "packs": [
+        "desktop"
+      ],
+      "summary": "Vercel's computer-use CLI: drive Electron, Tauri and native desktop apps through OS accessibility trees."
     }
   ]
 }

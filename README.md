@@ -27,10 +27,12 @@ Great frontend skills exist, but they're scattered across a dozen repos. Each on
 
 *Shakti* (Sanskrit: power) fixes both problems:
 
-1. **One command installs everything**: 76 skills from 21 upstream repos (design, React, Tailwind, motion, accessibility, performance, testing, plus Vue, Svelte, Angular, Three.js and Expo packs), always fetched from the original authors.
+1. **One command installs everything**: 78 skills from 22 upstream repos (design, React, Tailwind, motion, accessibility, performance, testing, browser and desktop automation, plus Vue, Svelte, Angular, Three.js and Expo packs), always fetched from the original authors.
 2. **One master skill orchestrates them.** The `shakti` skill gives your agent a clear workflow, a routing table, a per-component checklist and quality gates, so it checks every state of every component and doesn't stop at "it renders".
 3. **It learned from every skill.** Shakti carries five built-in playbooks that distil the core lessons of the specialist skills into one universal baseline. Even with nothing else installed, your agent knows the numbers, the rules and the mistakes to avoid.
-4. **It stays current.** The skill list is loaded live from this repo, and `update` pulls the latest version of every skill. Turn on auto-update and it happens daily in the background.
+4. **It uses them efficiently.** Every install writes a **skill atlas**: a one-file map of what's installed, what each skill is for, what it costs in tokens and which reference file holds which topic. Shakti reads that map, follows task recipes and a context budget, and opens only the two or three files a step needs: about 5k tokens of map instead of roughly 925k of skill text.
+5. **It hunts edge cases.** The bundled `frontend-qa` skill drives a real browser through a 195-case catalogue and reports every bug with repro steps and evidence.
+6. **It stays current.** The skill list is loaded live from this repo, and `update` pulls the latest version of every skill. Turn on auto-update and it happens daily in the background.
 
 ## Quick start
 
@@ -92,7 +94,7 @@ Shakti studied every skill it installs and rewrote the lessons as five playbooks
 
 Picked by benchmarking the most-installed and best-maintained frontend skills in the ecosystem, preferring official skills from the framework teams (Angular, Svelte, Vue, Expo, shadcn, GSAP, Vercel, Microsoft, Google's Addy Osmani). Each one is fetched from its author's repository and keeps its author's licence (`npx frontend-shakti list` shows it).
 
-**76 skills** (74 from 21 upstream repos, plus 2 written here). **34** install by default; framework packs are opt-in and added automatically when your `package.json` uses that framework.
+**78 skills** (75 from 22 upstream repos, plus 3 written here). **36** install by default; framework packs are opt-in and added automatically when your `package.json` uses that framework.
 
 <details open>
 <summary><b>design</b> (8) — Art direction, UX craft rules, design intelligence, design-system extraction, interface guidelines.</summary>
@@ -161,17 +163,18 @@ Picked by benchmarking the most-installed and best-maintained frontend skills in
 </details>
 
 <details open>
-<summary><b>testing</b> (7) — Unit, component, end-to-end, accessibility and visual testing, TDD, debugging, real-browser QA.</summary>
+<summary><b>testing</b> (8) — Unit, component, end-to-end, accessibility and visual testing, TDD, debugging, real-browser QA.</summary>
 
 | Skill | What it does | From | Default |
 |---|---|---|---|
 | `frontend-testing` | Test strategy and recipes: Vitest + Testing Library, MSW, Playwright e2e, axe accessibility, visual regression, CI. | this repo | ✓ |
+| `frontend-qa` | Exploratory edge-case testing: a 150+ case catalogue, charters, a browser-driven hunt and a bug report with evidence. | this repo | ✓ |
 | `playwright-cli` | Drive a real browser: navigate, click, screenshot, read console, write Playwright tests. | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | ✓ |
 | `webapp-testing` | Test local web apps with Python Playwright scripts and server lifecycle management. | [anthropics/skills](https://github.com/anthropics/skills) | ✓ |
 | `tdd` | Test-driven development loop (red, green, refactor) by Matt Pocock. | [mattpocock/skills](https://github.com/mattpocock/skills) | ✓ |
 | `systematic-debugging` | Find the root cause before fixing: reproduce, isolate, hypothesise, verify. | [obra/superpowers](https://github.com/obra/superpowers) | ✓ |
 | `verification-before-completion` | Run the checks and show the evidence before claiming work is done. | [obra/superpowers](https://github.com/obra/superpowers) | ✓ |
-| `agent-browser` | Vercel's fast browser automation CLI for agents (alternative to playwright-cli). | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) |  |
+| `agent-browser` | Vercel's fast browser CLI for agents, with a built-in exploratory QA (dogfood) guide served by the CLI. | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | ✓ |
 
 </details>
 
@@ -249,7 +252,33 @@ Picked by benchmarking the most-installed and best-maintained frontend skills in
 
 </details>
 
+<details>
+<summary><b>desktop</b> (1) — Desktop apps (Electron, Tauri, native) driven through OS accessibility trees. <i>opt-in</i></summary>
+
+| Skill | What it does | From | Default |
+|---|---|---|---|
+| `agent-desktop` | Vercel's computer-use CLI: drive Electron, Tauri and native desktop apps through OS accessibility trees. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) |  |
+
+</details>
+
 Run `npx frontend-shakti list` for the live list. The table is generated from the registry with `node scripts/readme-table.js`.
+
+### 🗺️ How Shakti uses 78 skills without drowning in them
+
+Installing many skills is easy. Using them well is the hard part: an agent that reads everything runs out of context, and one that reads nothing ignores the skills you installed. Shakti solves this in four layers.
+
+| Layer | What it does |
+|---|---|
+| **Skill atlas** (`shakti/ATLAS.md`) | Generated on every `install`, `update` and `remove` from the skills actually on disk, including ones you installed yourself. One line per skill: role, when to use it, entry size in tokens, and its most useful reference files with their titles and sizes. On a 59-skill install we measured it at about 5k tokens, against roughly 925k to read every skill in full. Rebuild it any time with `npx frontend-shakti atlas`. |
+| **Recipes** (`references/recipes.md`) | The shortest reading path for common jobs (landing page, dashboard, form, animation, accessibility fix, slow page, adding tests, QA pass, bug report), naming the skill and the topic file for each step. |
+| **Context budget** (in `SKILL.md`) | Route then drill; one skill per role; reading sized to the task; version-matched docs from tools (`agent-browser skills get`, `shadcn docs`, Next.js bundled docs) over memory; read once; hand wide QA and audit passes to a subagent. |
+| **Playbooks** | When a specialist isn't installed, or the task is tiny, a few hundred lines of distilled rules replace thousands. |
+
+### 🐞 The QA skill: `frontend-qa`
+
+Written for this project. Where `frontend-testing` writes the tests you keep, `frontend-qa` finds the bugs nobody thought to test. It maps the app, ranks risk (money and data loss first), writes charters, then hunts through a **195-case edge-case catalogue** in 15 categories: hostile text input, numbers, dates and time zones, forms and double submits, lists and pagination, slow, failing and out-of-order networks, expired sessions, back/forward and deep links, 320px to ultrawide and 400% zoom, keyboard and screen readers, dark mode, RTL and locales, private mode and full storage, uploads, multi-tab races, memory leaks and frontend security checks. Every finding gets repro steps, evidence (screenshots, video, console and network lines) and a severity, and the P0/P1s become regression tests.
+
+It drives the browser with [agent-browser](https://github.com/vercel-labs/agent-browser) (and its built-in `dogfood` guide), `playwright-cli`, or a short Playwright script, whichever is available. For Electron, Tauri and native desktop apps, the opt-in `desktop` pack adds Vercel's [agent-desktop](https://github.com/vercel-labs/agent-desktop), which works through the operating system's accessibility tree.
 
 ### 🧪 The testing skill: `frontend-testing`
 
@@ -288,13 +317,14 @@ flowchart LR
 | `status` (`doctor`) | Check installs, freshness, missing files and the tools the skills rely on |
 | `remove <names…>` / `remove --all` | Remove skills shakti installed |
 | `autoupdate on` / `off` | Add or remove a Claude Code `SessionStart` hook that refreshes skills in the background, at most once a day |
+| `atlas` | Rebuild the skill atlas, for example after installing other skills by hand |
 
 | Option | Meaning |
 |---|---|
 | `-a, --agent` | `claude` (default), `codex`, `cursor`, `agents` (the universal `.agents/skills`), or `all` |
 | `-p, --project` | Install into the current project instead of your home folder |
 | `--dir <path>` | Install into any folder |
-| `--pack <list>` | `core` (default), `design`, `engineering`, `motion`, `quality`, `testing`, `vue`, `svelte`, `angular`, `3d`, `mobile`, `all` |
+| `--pack <list>` | `core` (default), `design`, `engineering`, `motion`, `quality`, `testing`, `vue`, `svelte`, `angular`, `3d`, `mobile`, `desktop`, `all` |
 | `--no-detect` | Don't add framework packs detected from `./package.json` |
 | `--only <list>` / `--skip <list>` | Pick or drop individual skills |
 | `-f, --force` | Replace same-name skills installed by other tools (backup kept) |
@@ -324,8 +354,8 @@ Copies go stale, and redistributing other people's work raises licence problems.
 **Is it only for Claude Code?**
 No. The skills use the open Agent Skills format (`SKILL.md`), so they work in any agent that reads it. Auto-update via hooks is Claude Code only; elsewhere, run `npx frontend-shakti@latest update` yourself or on a schedule.
 
-**Won't 34 skills crowd my agent's context?**
-Agents load only each skill's one-line description up front, and the full skill only when a task needs it. If you want a leaner setup, install a pack (`--pack testing`) or pick skills (`--only …` / `--skip …`).
+**Won't 36 skills crowd my agent's context?**
+Agents load only each skill's one-line description up front, and the full skill only when a task needs it. On top of that, Shakti routes through the skill atlas and opens only the files a step needs. If you want a leaner setup, install a pack (`--pack testing`) or pick skills (`--only …` / `--skip …`).
 
 **I use Vue (or Svelte, Angular, Three.js, Expo). Do I get those skills?**
 Yes. Run `install` inside your project and the matching pack is added automatically, or ask for it: `--pack vue`.
