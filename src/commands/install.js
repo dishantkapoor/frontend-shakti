@@ -17,7 +17,7 @@ export async function install(flags, log) {
   const { registry, origin } = await loadRegistry({ offline: !!flags.offline, log });
   const skills = selectSkills(registry, selection);
 
-  log.step(`Installing ${skills.length} skills ${c.dim(`(packs: ${selection.only.length ? 'custom' : selection.packs.join(', ')}, registry: ${origin})`)}`);
+  log.step(`Installing ${skills.length} skill${skills.length === 1 ? "" : "s"} ${c.dim(`(packs: ${selection.only.length ? 'custom' : selection.packs.join(', ')}, registry: ${origin})`)}`);
 
   const cache = new Map();
   let failed = 0;

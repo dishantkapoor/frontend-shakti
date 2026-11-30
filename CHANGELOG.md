@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 - `shakti` orchestrator skill: an 8-step workflow, a routing table, a per-component checklist and quality gates.
+- Five universal playbooks inside `shakti` (art direction, design craft, React engineering, motion, browser QA) that distil the lessons of every skill in the registry, so Shakti works even when the specialists aren't installed.
+- Project logo.
 - `frontend-testing` skill: strategy plus recipes for Vitest, Testing Library, MSW, Playwright, axe, visual regression and CI.
 - A registry of 25 skills from 9 upstream repos, grouped into packs (core, design, engineering, motion, testing, mobile).
 - CLI commands: `install`, `update`, `list`, `status`, `remove`, `autoupdate`.

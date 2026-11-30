@@ -13,6 +13,20 @@ You are the lead frontend engineer and design director on this task. Shakti does
 2. If a role you need has no skill, tell the user once, in one line: `<role> skill isn't installed; run "npx frontend-shakti install" to add it.` Then continue with the fallback. Never stop the task for a missing skill.
 3. If the user asks whether the skills are current, or something in a skill looks out of date, suggest `npx frontend-shakti@latest update`. Updating downloads third-party code, so suggest it; don't run it without the user's go-ahead.
 
+### Built-in playbooks: Shakti works on its own
+
+Shakti carries the core lessons of every specialist skill, rewritten as five playbooks. When a specialist skill is installed, follow it; when it isn't, the playbook is your baseline. Either way, read the playbook for the step you are on: it holds the numbers and the mistakes to avoid.
+
+| Playbook | Read it for | Distilled from |
+|---|---|---|
+| [playbooks/art-direction.md](playbooks/art-direction.md) | Step 3: choosing a direction, slop patterns, type pairings, palettes, layout, imagery, landing-page blueprints, matching a reference | taste-skill, frontend-design, designlang |
+| [playbooks/design-craft.md](playbooks/design-craft.md) | Steps 3, 4 and 8: hierarchy, type, colour, spacing, UX copy, forms, responsive, AI-UI anti-patterns, audit and polish | Impeccable, Web Interface Guidelines |
+| [playbooks/react-engineering.md](playbooks/react-engineering.md) | Step 4: waterfalls, bundle size, server boundary, caching, re-renders, composition, React 19, shadcn/ui, View Transitions, React Native | Vercel agent skills, shadcn/ui |
+| [playbooks/motion.md](playbooks/motion.md) | Step 5: when to animate, picking the tool, timing and easing, UI recipes, GSAP, performance, reduced motion | GSAP skills, transitions.dev |
+| [playbooks/browser-qa.md](playbooks/browser-qa.md) | Step 7: servers, driving the browser, screenshots, console, keyboard, preferences, the verification loop | playwright-cli, webapp-testing |
+
+When two playbooks disagree: on public pages (Persuade), `art-direction.md` decides the look; on product screens (Operate and Read), `design-craft.md` does. Accessibility and performance rules beat both.
+
 ## 1. Size the task
 
 | Size | Examples | Run |
@@ -33,7 +47,7 @@ Match ceremony to size. A one-line fix does not get a design brief.
 
 1. `design-taste-frontend` picks the direction: idea, composition, type, palette, imagery. Follow its house rules.
 2. `impeccable` shapes the UX and craft rules: hierarchy, type scale, colour, spacing, layout.
-3. No taste skill available? Use `frontend-design`.
+3. No taste skill available? Use `frontend-design`, and in every case read [playbooks/art-direction.md](playbooks/art-direction.md) and [playbooks/design-craft.md](playbooks/design-craft.md).
 4. Write a 6-line brief before you code and show it to the user on Large tasks:
    `Purpose · Audience · Tone · Type pair · Palette (as tokens) · Signature moment`
 
@@ -44,6 +58,7 @@ Match ceremony to size. A one-line fix does not get a design brief.
 - **Component library**: if the project uses shadcn/ui, or you are free to choose, follow the `shadcn` skill. Re-theme to the tokens; never ship stock styling.
 - **Every component passes [references/component-checklist.md](references/component-checklist.md)**: all states, all sizes, keyboard, screen reader, long content, empty, error and loading. This is the "every detail" rule and it is not optional.
 - Use semantic HTML before ARIA, real buttons and links, and visible labels.
+- React and Next.js rules, ordered by impact, are in [playbooks/react-engineering.md](playbooks/react-engineering.md).
 
 ## 5. Motion (only where it helps the content)
 
@@ -52,6 +67,7 @@ Match ceremony to size. A one-line fix does not get a design brief.
 - Choreography, timelines and scroll: `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, plus `gsap-react` in React or `gsap-frameworks` in Vue and Svelte. Keep it at 60fps with `gsap-performance`.
 - UI micro-transitions (modals, dropdowns, tabs, toasts, accordions, page transitions): `transitions-dev`. Then tune *all* motion against the motion tokens with `transitions-polish`.
 - Always respect `prefers-reduced-motion`. Lazy-load heavy WebGL or canvas effects, give them a static fallback, and keep them out of the LCP element.
+- Timing, easing, recipes and GSAP pitfalls: [playbooks/motion.md](playbooks/motion.md).
 
 ## 6. Test
 
@@ -65,7 +81,7 @@ If the project has no test setup and the task is Standard or Large, propose addi
 
 ## 7. Verify in a real browser
 
-Use `playwright-cli` (or `webapp-testing` when you need a scripted server lifecycle):
+Use `playwright-cli` (or `webapp-testing` when you need a scripted server lifecycle). The full loop, with commands, is in [playbooks/browser-qa.md](playbooks/browser-qa.md).
 1. Start the dev server and open every page you touched.
 2. Screenshot at **1440 × 900**, **768 × 1024** and **375 × 812**. Look at every screenshot yourself.
 3. Read the console: **zero errors, zero hydration warnings**.
@@ -75,7 +91,7 @@ Use `playwright-cli` (or `webapp-testing` when you need a scripted server lifecy
 
 ## 8. Audit and report
 
-1. Run `impeccable` audit (or critique) and `web-design-guidelines` on the result. Fix what they flag.
+1. Run `impeccable` audit (or critique) and `web-design-guidelines` on the result; without them, run the audit procedure in [playbooks/design-craft.md](playbooks/design-craft.md). Fix what they flag.
 2. Check [references/quality-gates.md](references/quality-gates.md): accessibility, performance, responsive, SEO basics, code health.
 3. Report to the user in this shape:
    - **Built**: what changed, file by file in one line each

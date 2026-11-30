@@ -89,7 +89,7 @@
       "role": "orchestrator",
       "packs": ["core"],
       "required": true,
-      "summary": "The master skill. Routes every frontend task to the right specialist skill and enforces one quality bar."
+      "summary": "The master skill. Routes every task to the right specialist and carries 5 universal playbooks distilled from all of them."
     },
     {
       "name": "frontend-testing",

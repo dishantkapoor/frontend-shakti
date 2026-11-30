@@ -1,6 +1,8 @@
 <div align="center">
 
-# ⚡ frontend-shakti
+<img src="https://raw.githubusercontent.com/dishantkapoor/frontend-shakti/main/assets/logo.svg" alt="frontend-shakti logo: a lightning bolt" width="128" height="128">
+
+# frontend-shakti
 
 **One install. Every frontend superpower.**
 
@@ -27,7 +29,8 @@ Great frontend skills exist, but they're scattered across a dozen repos. Each on
 
 1. **One command installs everything**: 25 skills from 9 upstream repos, always fetched from the original authors.
 2. **One master skill orchestrates them.** The `shakti` skill gives your agent a clear workflow, a routing table, a per-component checklist and quality gates, so it checks every state of every component and doesn't stop at "it renders".
-3. **It stays current.** The skill list is loaded live from this repo, and `update` pulls the latest version of every skill. Turn on auto-update and it happens daily in the background.
+3. **It learned from every skill.** Shakti carries five built-in playbooks that distil the core lessons of all 25 skills into one universal baseline. Even with nothing else installed, your agent knows the numbers, the rules and the mistakes to avoid.
+4. **It stays current.** The skill list is loaded live from this repo, and `update` pulls the latest version of every skill. Turn on auto-update and it happens daily in the background.
 
 ## Quick start
 
@@ -73,11 +76,23 @@ The master skill, written for this project. On every frontend task the agent:
 
 When two skills disagree, a clear order decides: user → project conventions → accessibility and performance → art direction → craft → motion tokens → defaults.
 
+### 📚 The universal playbooks
+
+Shakti studied every skill it installs and rewrote the lessons as five playbooks, in its own words, with credit to each source. When a specialist skill is installed, the agent follows it. When it isn't, the playbook covers the same ground.
+
+| Playbook | What it teaches | Learned from |
+|---|---|---|
+| [Art direction](skills/shakti/playbooks/art-direction.md) | Choosing a direction, 20+ slop patterns with fixes, type pairings by register, palette families, layout as screens, hero types, landing-page blueprints, matching a reference site | taste-skill, frontend-design, designlang |
+| [Design craft](skills/shakti/playbooks/design-craft.md) | Design modes, hierarchy, type and font loading, OKLCH colour, dark mode, spacing, UX copy, forms, responsive, 26 AI-UI anti-patterns, a scored audit and a polish procedure | Impeccable, Web Interface Guidelines |
+| [React engineering](skills/shakti/playbooks/react-engineering.md) | Waterfalls, bundle size, Server Action security, caching in Next.js 15+, re-renders, composition, React 19 APIs, shadcn/ui, View Transitions, React Native | Vercel agent skills, shadcn/ui |
+| [Motion](skills/shakti/playbooks/motion.md) | When to animate, picking the tool, timing and easing rules, UI recipes, GSAP and ScrollTrigger pitfalls, framework cleanup, performance, reduced motion | GSAP skills, transitions.dev |
+| [Browser QA](skills/shakti/playbooks/browser-qa.md) | Reusing dev servers, driving the browser, screenshots you actually review, console and network, keyboard, dark mode, forcing error states, the verification loop | playwright-cli, webapp-testing |
+
 ### 📦 The skills it installs
 
 | Pack | Skill | From | License |
 |---|---|---|---|
-| **core** | `shakti` (orchestrator) | this repo | MIT |
+| **core** | `shakti` (orchestrator + 5 universal playbooks) | this repo | MIT |
 | **core · testing** | `frontend-testing` | this repo | MIT |
 | **core · design** | `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT |
 | | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
