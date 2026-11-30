@@ -81,6 +81,19 @@ export function* readTar(buf) {
   }
 }
 
-export function readTarGz(gz) {
-  return readTar(gunzipSync(gz));
+// Upper bound for an unpacked repo snapshot. Real skill repos are far smaller;
+// this stops a malicious or broken archive from exhausting memory (zip bomb).
+export const MAX_UNPACKED_BYTES = 512 * 1024 * 1024;
+
+export function readTarGz(gz, { maxBytes = MAX_UNPACKED_BYTES } = {}) {
+  let raw;
+  try {
+    raw = gunzipSync(gz, { maxOutputLength: maxBytes });
+  } catch (err) {
+    if (err.code === 'ERR_BUFFER_TOO_LARGE' || /maxOutputLength|buffer/i.test(err.message)) {
+      throw new Error(`Archive unpacks to more than ${Math.round(maxBytes / 1048576)} MB; refusing to extract it.`);
+    }
+    throw new Error(`Archive is not valid gzip (${err.message}).`);
+  }
+  return readTar(raw);
 }

@@ -5,6 +5,24 @@ import { PACKAGE_ROOT, VERSION } from './meta.js';
 
 const UA = { 'user-agent': `frontend-shakti/${VERSION}` };
 
+// Largest compressed snapshot we accept. The biggest repo in the registry is
+// well under this; anything larger is refused rather than buffered.
+export const MAX_DOWNLOAD_BYTES = 300 * 1024 * 1024;
+
+/** Reads a response body, aborting as soon as it passes `limit` bytes. */
+export async function readLimited(res, limit, label = 'download') {
+  const declared = Number(res.headers.get('content-length'));
+  if (declared > limit) throw new Error(`${label} is ${Math.round(declared / 1048576)} MB, over the ${Math.round(limit / 1048576)} MB limit.`);
+  const chunks = [];
+  let total = 0;
+  for await (const chunk of res.body) {
+    total += chunk.length;
+    if (total > limit) throw new Error(`${label} is over the ${Math.round(limit / 1048576)} MB limit; refusing it.`);
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks.map((c) => Buffer.from(c)));
+}
+
 function ghHeaders(extra = {}) {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
   return { ...UA, ...extra, ...(token ? { authorization: `Bearer ${token}` } : {}) };
@@ -33,7 +51,7 @@ export async function fetchGithubSource({ repo, ref = 'main' }, prefixes) {
   const url = `https://codeload.github.com/${repo}/tar.gz/${ref}`;
   const res = await fetch(url, { headers: ghHeaders(), signal: AbortSignal.timeout(120000) });
   if (!res.ok) throw new Error(`Download failed for ${repo}@${ref}: HTTP ${res.status}`);
-  const gz = Buffer.from(await res.arrayBuffer());
+  const gz = await readLimited(res, MAX_DOWNLOAD_BYTES, `${repo}@${ref}`);
 
   const wanted = prefixes.map((p) => p.replace(/\/+$/, '') + '/');
   const files = new Map();

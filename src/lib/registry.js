@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PACKAGE_ROOT, VERSION, compareVersions, pkg } from './meta.js';
+import { readLimited } from './sources.js';
 
 const NAME_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
@@ -61,7 +62,8 @@ export async function loadRegistry({ offline = false, log } = {}) {
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(8000), headers: { 'user-agent': `frontend-shakti/${VERSION}` } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const remote = validateRegistry(await res.json());
+    const text = (await readLimited(res, 2 * 1024 * 1024, 'registry')).toString('utf8');
+    const remote = validateRegistry(JSON.parse(text));
     if (remote.minCliVersion && compareVersions(VERSION, remote.minCliVersion) < 0) {
       log?.warn(`The live registry needs frontend-shakti ${remote.minCliVersion}+. Using the bundled registry; run with npx frontend-shakti@latest.`);
       return { registry: bundled, origin: 'bundled' };
